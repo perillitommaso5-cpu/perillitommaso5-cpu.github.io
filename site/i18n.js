@@ -33,6 +33,8 @@
   document.querySelector('.menu')?.append(choice);
 
   if (lang !== 'it') return;
+  // The CV follows the language of the page. This runs before the other scripts read the link.
+  document.querySelectorAll('a[href="cv/tommaso-perilli-cv.pdf"]').forEach((link) => link.setAttribute('href', 'cv/tommaso-perilli-cv-it.pdf'));
   import(new URL('it.js', document.currentScript.src).href).then(({ texts, patterns, keep }) => translate(texts, patterns, keep));
 
   function translate(texts, patterns, keep) {

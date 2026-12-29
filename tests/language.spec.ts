@@ -91,3 +91,14 @@ for (const file of pages) {
     }
   });
 }
+
+test('the CV to download is in the language of the page', async ({ page, request }) => {
+  for (const [lang, name, file] of [['en', 'Download my CV (PDF)', 'cv/tommaso-perilli-cv.pdf'], ['it', 'Scarica il CV (PDF)', 'cv/tommaso-perilli-cv-it.pdf']] as const) {
+    await page.goto(`index.html?lang=${lang}`);
+    if (lang === 'it') await page.locator('html[data-translated="it"]').waitFor();
+    const links = page.getByRole('link', { name });
+    await expect(links).toHaveCount(2);
+    for (const link of await links.all()) await expect(link).toHaveAttribute('href', file);
+    expect((await request.head(file)).ok()).toBe(true);
+  }
+});

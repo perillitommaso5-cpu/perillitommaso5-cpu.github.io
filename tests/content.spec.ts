@@ -5,8 +5,8 @@ import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 // Compared as true or false, so a report never prints a number.
 const phoneNumber = /(\+|00)39[\s.-]?\d|\b3\d{2}[\s.-]?\d{3}[\s.-]?\d{3,4}\b/;
 
-async function readCv(): Promise<string> {
-  const data = new Uint8Array(await readFile('site/cv/tommaso-perilli-cv.pdf'));
+async function readCv(file: string): Promise<string> {
+  const data = new Uint8Array(await readFile(`site/cv/${file}`));
   const pdf = await getDocument({ data, verbosity: 0 }).promise;
   let text = '';
   for (let number = 1; number <= pdf.numPages; number++) {
@@ -43,12 +43,15 @@ test('the page has no phone number', async ({ page }) => {
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
 });
 
-test('the CV is readable and has no phone number', async () => {
-  const cv = await readCv();
-  expect(cv).toContain('Tommaso Perilli');
-  expect(cv).toContain('perillitommaso@yahoo.it');
-  expect(phoneNumber.test(cv)).toBe(false);
-});
+for (const file of ['tommaso-perilli-cv.pdf', 'tommaso-perilli-cv-it.pdf']) {
+  test(`${file} is readable and has no phone number`, async () => {
+    const cv = await readCv(file);
+    expect(cv).toContain('Tommaso Perilli');
+    expect(cv).toContain('perillitommaso@yahoo.it');
+    expect(cv).toContain('perillitommaso5-cpu.github.io');
+    expect(phoneNumber.test(cv)).toBe(false);
+  });
+}
 
 test('the page has a title and a description for search engines', async ({ page }) => {
   await page.goto('/');

@@ -120,7 +120,7 @@ export const texts = {
   "I test healthcare and medical software, mainly with Playwright and TypeScript.": "Testo software sanitario e medicale, soprattutto con Playwright e TypeScript.",
   "I have more than 8 years of experience in QA, and I specialise in testing AI systems.": "Ho più di 8 anni di esperienza nel QA e sono specializzato nel testing di sistemi di AI.",
   "See my projects": "Guarda i progetti",
-  "Download my CV (PDF)": "Scarica il CV (PDF, in inglese)",
+  "Download my CV (PDF)": "Scarica il CV (PDF)",
   "<a href=\"chatbot.html\">Testing an AI chatbot</a>: 461 of 500 answers passed and <strong>39 failed</strong>. Each ray is one question, asked 5 times. <a href=\"chatbot.html\">Look inside</a>": "<a href=\"chatbot.html\">Test di un chatbot AI</a>: 461 risposte su 500 superate e <strong>39 fallite</strong>. Ogni raggio è una domanda, fatta 5 volte. <a href=\"chatbot.html\">Guarda dentro</a>",
   "Five personal projects: four on testing AI and one on home design. The shop and the bank are fictional.": "Cinque progetti personali: quattro sul testing dell’AI e uno sull’arredamento. Il negozio e la banca sono inventati.",
   "5 of 5": "5 su 5",
