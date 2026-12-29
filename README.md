@@ -22,6 +22,7 @@ The tests use Playwright and TypeScript. They run on Chrome for desktop, on a si
 | `accessibility.spec.ts` | No problems found by axe, correct headings, keyboard use, reduced motion |
 | `lab.spec.ts` | The live checks on the page pass, and they fail when a bug is added |
 | `explore.spec.ts` | The explorable arch matches the real numbers, and motion respects your settings |
+| `projects.spec.ts` | The project menu works and each interactive part shows the right numbers |
 | `content.spec.ts` | The drawings match the real numbers, and there is no phone number in the page or in the CV |
 
 GitHub Actions runs the tests on every change. If a test fails, the new version is not published.

@@ -1,6 +1,12 @@
 import { test, expect } from '@playwright/test';
 
 const github = 'https://github.com/perillitommaso5-cpu';
+const tabNames: Record<string, string> = {
+  'Testing an AI chatbot': 'Chatbot',
+  'Is a loan model fair?': 'Fairness',
+  'Does the model work with imperfect data?': 'Robustness',
+  'A technical file for the EU AI Act': 'AI Act file',
+};
 const projects = [
   { heading: 'Testing an AI chatbot', url: `${github}/tostalba-chatbot` },
   { heading: 'Is a loan model fair?', url: `${github}/ai-fairness-audit-adult` },
@@ -12,7 +18,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
-for (const name of ['Projects', 'Skills', 'Experience', 'Contact']) {
+for (const name of ['AI projects', 'Skills', 'Experience', 'Contact']) {
   test(`the menu link "${name}" goes to its section`, async ({ page }) => {
     await page.getByRole('navigation').getByRole('link', { name }).click();
     await expect(page.getByRole('heading', { name, exact: true })).toBeInViewport();
@@ -28,8 +34,9 @@ test('every link inside the page has a target', async ({ page }) => {
 
 for (const { heading, url } of projects) {
   test(`the project "${heading}" links to its own repository`, async ({ page }) => {
-    const project = page.getByRole('article').filter({ has: page.getByRole('heading', { name: heading }) });
-    await expect(project.getByRole('link')).toHaveAttribute('href', url);
+    await page.getByRole('tab', { name: tabNames[heading]! }).click();
+    const project = page.getByRole('tabpanel').filter({ has: page.getByRole('heading', { name: heading }) });
+    await expect(project.getByRole('link', { name: /on GitHub/ })).toHaveAttribute('href', url);
   });
 }
 

@@ -52,7 +52,8 @@ test('text is large enough to read', async ({ page }) => {
 
 test('buttons and menu are easy to tap', async ({ page }) => {
   await page.goto('/');
-  for (const link of await page.locator('nav a, .button, .more, .links a, .lab button, .steps button').all()) {
+  for (const link of await page.locator('nav a, .button, .more, .links a, .lab button, .steps button, .tabs button, .try button').all()) {
+    if (!(await link.isVisible())) continue;
     const box = await link.boundingBox();
     expect.soft(box!.height, await link.innerText()).toBeGreaterThanOrEqual(44);
   }

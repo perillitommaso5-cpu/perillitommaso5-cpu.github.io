@@ -51,6 +51,6 @@ test('the page works without JavaScript', async ({ browser, baseURL }) => {
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.getByRole('article')).toHaveCount(4);
+  await expect(page.locator('.project')).toHaveCount(4);
   await context.close();
 });

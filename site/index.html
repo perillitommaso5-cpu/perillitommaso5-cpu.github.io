@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="lab.js" defer></script>
   <script src="explore.js" defer></script>
+  <script src="projects.js" defer></script>
   <script src="motion.js" defer></script>
   <script src="last-run.js" defer></script>
 </head>
@@ -27,7 +28,7 @@
 
   <header class="hero">
     <nav class="menu" aria-label="Main">
-      <a href="#projects">Projects</a>
+      <a href="#projects">AI projects</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
@@ -151,28 +152,17 @@
       </div>
     </div>
 
-    <p class="caption"><a href="#chatbot">Testing an AI chatbot</a>: 461 of 500 answers passed and <strong>39 failed</strong>. Each ray is one question, asked 5 times. <a href="#explore">Look inside</a></p>
+    <p class="caption"><a href="#chatbot">Testing an AI chatbot</a>: 461 of 500 answers passed and <strong>39 failed</strong>. Each ray is one question, asked 5 times. <a href="#chatbot">Look inside</a></p>
   </header>
 
   <main id="main">
-    <section class="band explore" id="explore" aria-labelledby="explore-title" hidden>
-      <h2 id="explore-title">Look inside the test</h2>
-      <p class="lead">Tap a gold ray, or step through the 14 questions the chatbot got wrong. The shop, Tostalba, is fictional, and the test was in Italian.</p>
-      <div class="arch"></div>
-      <div class="card" aria-live="polite"></div>
-      <div class="steps">
-        <button type="button" data-step="-1">Previous failed</button>
-        <button type="button" data-step="1">Next failed</button>
-      </div>
-    </section>
-
     <section id="projects" aria-labelledby="projects-title">
       <div class="band projects-head">
-        <h2 id="projects-title">Projects</h2>
+        <h2 id="projects-title">AI projects</h2>
         <p class="lead">Four personal projects on testing AI. The shop and the bank are fictional.</p>
       </div>
 
-      <article class="project" id="chatbot">
+      <section class="project" id="chatbot" data-tab="Chatbot">
         <div class="panel">
           <svg viewBox="0 90 480 270" aria-hidden="true">
             <g class="accent"><circle cx="64.1" cy="272.8" r="40"/><circle cx="131.3" cy="180.3" r="40"/><circle cx="240.0" cy="145.0" r="40"/><circle cx="348.7" cy="180.3" r="40"/><circle cx="415.9" cy="272.8" r="40"/></g>
@@ -184,15 +174,26 @@
           <h3>Testing an AI chatbot</h3>
           <dl>
             <div><dt>Problem</dt><dd>A shop chatbot can give wrong answers, and the same question can get a different answer each time.</dd></div>
-            <div><dt>What I tested</dt><dd>I asked 100 questions, 5 times each, about shop rules, private data, invented information and attempts to trick the chatbot. Automatic checks judged 401 answers and I reviewed the other 99.</dd></div>
+            <div><dt>Approach</dt><dd>I asked 100 questions, 5 times each, about shop rules, private data, invented information and attempts to trick the chatbot. I wrote the expected answer before asking each question.</dd></div>
+            <div><dt>Execution</dt><dd>Playwright ran every question from the start, without retrying wrong answers. Automatic checks judged 401 answers and I reviewed the other 99.</dd></div>
             <div class="result"><dt>Result</dt><dd>461 of 500 answers passed and 39 failed. For example, the chatbot always gave the wrong answer about the warranty on a refurbished machine.</dd></div>
             <div><dt>Tools</dt><dd>Playwright, TypeScript, local Gemma model. Code developed with AI assistance.</dd></div>
           </dl>
           <a class="more" href="https://github.com/perillitommaso5-cpu/tostalba-chatbot">View the chatbot project on GitHub</a>
         </div>
-      </article>
+        <div class="try explore" hidden>
+          <h4>Look inside the test</h4>
+          <p class="hint">Tap a gold ray, or step through the 14 questions the chatbot got wrong. The test was in Italian.</p>
+          <div class="arch"></div>
+          <div class="card" aria-live="polite"></div>
+          <div class="steps">
+            <button type="button" data-step="-1">Previous failed</button>
+            <button type="button" data-step="1">Next failed</button>
+          </div>
+        </div>
+      </section>
 
-      <article class="project" id="fairness">
+      <section class="project" id="fairness" data-tab="Fairness">
         <div class="panel">
           <svg viewBox="0 110 480 240" aria-hidden="true">
             <g class="arcs">
@@ -210,15 +211,28 @@
           <h3>Is a loan model fair?</h3>
           <dl>
             <div><dt>Problem</dt><dd>A bank uses a model to decide who receives a loan offer. The model predicts who has a high income, and it may work better for some groups than for others.</dd></div>
-            <div><dt>What I tested</dt><dd>I compared the results for men and women, and for different ethnic groups. I set the pass criteria before I looked at the group results.</dd></div>
+            <div><dt>Approach</dt><dd>I compared the results for men and women, and for different ethnic groups. I set the pass criteria before I looked at the group results.</dd></div>
+            <div><dt>Execution</dt><dd>I trained a simple model on 48,842 records from the 1994 US Census, without sex and race as inputs, and measured each group with Fairlearn.</dd></div>
             <div class="result"><dt>Result</dt><dd>Release not approved. The model correctly found 60.9% of the men with a high income, but only 54.2% of the women.</dd></div>
             <div><dt>Tools</dt><dd>Python, Fairlearn</dd></div>
           </dl>
           <a class="more" href="https://github.com/perillitommaso5-cpu/ai-fairness-audit-adult">View the fairness project on GitHub</a>
         </div>
-      </article>
+        <div class="try" data-try="fairness" hidden>
+          <h4>Who does the model find?</h4>
+          <p class="hint">Choose a group. Each dot is about 1 in 100 people with a high income.</p>
+          <div class="choice-row" role="group" aria-label="Group">
+            <button type="button" aria-pressed="false" data-big="60.9%" data-verdict="" data-text="The model found 60.9% of the men with a high income." data-lit="61">Men</button>
+            <button type="button" aria-pressed="false" data-big="54.2%" data-verdict="bad" data-text="The model found 54.2% of the women with a high income: 6.6 points less than men." data-lit="54">Women</button>
+            <button type="button" aria-pressed="false" data-big="60.3%" data-verdict="" data-text="The model found 60.3% of the White people with a high income." data-lit="60">White people</button>
+            <button type="button" aria-pressed="false" data-big="53.7%" data-verdict="bad" data-text="The model found 53.7% of the Black people with a high income." data-lit="54">Black people</button>
+          </div>
+          <div class="people" aria-hidden="true"></div>
+          <div class="outcome" aria-live="polite"><p class="big-number"></p><p class="detail"></p></div>
+        </div>
+      </section>
 
-      <article class="project" id="robustness">
+      <section class="project" id="robustness" data-tab="Robustness">
         <div class="panel">
           <!-- Line length: 52 units for each percentage point. -->
           <svg viewBox="0 45 480 355" aria-hidden="true">
@@ -236,15 +250,29 @@
           <h3>Does the model work with imperfect data?</h3>
           <dl>
             <div><dt>Problem</dt><dd>Real data has mistakes and empty fields. The same loan model should still give reliable answers.</dd></div>
-            <div><dt>What I tested</dt><dd>I added small errors, removed some data, changed single details and tried unusual cases.</dd></div>
+            <div><dt>Approach</dt><dd>I added small errors, removed some data, changed single details and tried unusual cases.</dd></div>
+            <div><dt>Execution</dt><dd>I measured the natural variation of the results first, as a yardstick. I set the pass criteria before running the tests.</dd></div>
             <div class="result"><dt>Result</dt><dd>Robustness not approved. The model handled small errors in age and working hours well. When the job was missing for 20% of people, it found fewer people with a high income: down 4.7 points, with a limit of 3.</dd></div>
             <div><dt>Tools</dt><dd>Python</dd></div>
           </dl>
           <a class="more" href="https://github.com/perillitommaso5-cpu/ai-robustness-test-adult">View the robustness project on GitHub</a>
         </div>
-      </article>
+        <div class="try" data-try="robustness" hidden>
+          <h4>Stress the model</h4>
+          <p class="hint">Choose what happens to the data and see the result of the test.</p>
+          <div class="choice-row" role="group" aria-label="Test">
+            <button type="button" aria-pressed="false" data-big="Passed" data-verdict="good" data-text="I changed age and working hours by 5%. The share of high earners found moved by only 0.1 points.">Small errors</button>
+            <button type="button" aria-pressed="false" data-big="Failed" data-verdict="bad" data-text="The job was empty for 20% of people. The model found fewer high earners: down 4.7 points, with a limit of 3.">Missing job</button>
+            <button type="button" aria-pressed="false" data-big="Passed" data-verdict="good" data-text="An irrelevant change should not change the decision. Only 0.38% of decisions changed.">One more hour a week</button>
+            <button type="button" aria-pressed="false" data-big="Passed" data-verdict="good" data-text="With $5,000 more, no person got a worse result: 0 violations.">More capital gain</button>
+            <button type="button" aria-pressed="false" data-big="Failed" data-verdict="bad" data-text="Swapping only this word changed 11.3% and 12.6% of decisions.">Husband ↔ Wife</button>
+            <button type="button" aria-pressed="false" data-big="4 of 8" data-verdict="bad" data-text="4 answers out of 8 were unreasonable. A 17-year-old with a doctorate got a 68% probability, with no warning.">Unusual cases</button>
+          </div>
+          <div class="outcome" aria-live="polite"><p class="big-number"></p><p class="detail"></p></div>
+        </div>
+      </section>
 
-      <article class="project" id="technical-file">
+      <section class="project" id="technical-file" data-tab="AI Act file">
         <div class="panel">
           <svg viewBox="0 110 480 240" aria-hidden="true">
             <g fill="none" stroke="#cfd1d4" stroke-width="2.5"><circle cx="35.3" cy="318.5" r="8"/><circle cx="37.9" cy="295.7" r="8"/><circle cx="43.0" cy="273.2" r="8"/><circle cx="50.6" cy="251.5" r="8"/><circle cx="60.6" cy="230.8" r="8"/><circle cx="72.8" cy="211.4" r="8"/><circle cx="87.1" cy="193.4" r="8"/><circle cx="103.4" cy="177.1" r="8"/><circle cx="121.4" cy="162.8" r="8"/><circle cx="140.8" cy="150.6" r="8"/><circle cx="161.5" cy="140.6" r="8"/><circle cx="183.2" cy="133.0" r="8"/><circle cx="205.7" cy="127.9" r="8"/><circle cx="228.5" cy="125.3" r="8"/><circle cx="251.5" cy="125.3" r="8"/><circle cx="274.3" cy="127.9" r="8"/><circle cx="296.8" cy="133.0" r="8"/><circle cx="318.5" cy="140.6" r="8"/><circle cx="339.2" cy="150.6" r="8"/><circle cx="358.6" cy="162.8" r="8"/><circle cx="376.6" cy="177.1" r="8"/><circle cx="392.9" cy="193.4" r="8"/><circle cx="407.2" cy="211.4" r="8"/><circle cx="419.4" cy="230.8" r="8"/><circle cx="429.4" cy="251.5" r="8"/><circle cx="437.0" cy="273.2" r="8"/><circle cx="442.1" cy="295.7" r="8"/><circle cx="444.7" cy="318.5" r="8"/></g>
@@ -259,13 +287,23 @@
           <h3>A technical file for the EU AI Act</h3>
           <dl>
             <div><dt>Problem</dt><dd>Before a high-risk AI system is sold in Europe, its provider must show that it meets the rules. Could this loan model do that?</dd></div>
-            <div><dt>What I tested</dt><dd>I linked 28 requirements to evidence from my tests and described 14 risks, with actions to correct them.</dd></div>
+            <div><dt>Approach</dt><dd>I linked 28 requirements to evidence from my tests and described 14 risks, with actions to correct them.</dd></div>
+            <div><dt>Execution</dt><dd>I followed the structure in the AI Act, set 13 acceptance criteria before testing, and rebuilt the model in a second environment to check it.</dd></div>
             <div class="result"><dt>Result</dt><dd>The declaration of conformity cannot be signed. The file shows what is missing and what to fix. This is a study project with no legal value.</dd></div>
             <div><dt>Tools</dt><dd>Python, technical documentation. Prepared with AI assistance and reviewed by me.</dd></div>
           </dl>
           <a class="more" href="https://github.com/perillitommaso5-cpu/ai-technical-file-credit-model">View the technical file on GitHub</a>
         </div>
-      </article>
+        <div class="try" data-try="technical-file" hidden>
+          <h4>Would you sign it?</h4>
+          <p class="hint">The provider must sign a declaration that the system follows the rules. Try it.</p>
+          <div class="choice-row">
+            <button type="button" data-sign>Sign the declaration</button>
+          </div>
+          <div class="criteria" aria-hidden="true"><i class="pass"></i><i class="pass"></i><i class="pass"></i><i class="pass"></i><i class="fail"></i><i class="fail"></i><i class="fail"></i><i class="fail"></i><i class="fail"></i><i class="fail"></i><i class="fail"></i><i class="fail"></i><i class="partial"></i></div>
+          <div class="outcome" aria-live="polite"><p class="big-number"></p><p class="detail"></p></div>
+        </div>
+      </section>
     </section>
 
     <section class="band testing" id="testing" aria-labelledby="testing-title">
@@ -277,12 +315,12 @@
         <p>1. Choose a problem to create. 2. See what changes. 3. See which check fails.</p>
         <div class="choices" role="group" aria-label="Choose a problem">
           <button type="button" data-bug="wide" aria-pressed="false"><strong>Break the layout</strong><span>One part gets wider than your screen</span></button>
-          <button type="button" data-bug="link" aria-pressed="false"><strong>Break a menu link</strong><span>“Projects” no longer goes anywhere</span></button>
+          <button type="button" data-bug="link" aria-pressed="false"><strong>Break a menu link</strong><span>“AI projects” no longer goes anywhere</span></button>
           <button type="button" data-bug="cv" aria-pressed="false"><strong>Lose the CV file</strong><span>The download button points to nothing</span></button>
         </div>
         <div class="screen">
           <div class="view" data-view="wide"><div class="fake-phone" aria-hidden="true"><i></i><i></i><i></i><i class="block"></i></div></div>
-          <div class="view" data-view="link" hidden><p class="fake-menu"><span>Projects</span><span>Skills</span><span>Experience</span><span>Contact</span></p><p class="address">Projects → <code></code></p></div>
+          <div class="view" data-view="link" hidden><p class="fake-menu"><span>AI projects</span><span>Skills</span><span>Experience</span><span>Contact</span></p><p class="address">AI projects → <code></code></p></div>
           <div class="view" data-view="cv" hidden><p class="fake-button">Download my CV (PDF)</p><p class="address">File: <code></code></p></div>
           <p class="explain" aria-live="polite"></p>
         </div>

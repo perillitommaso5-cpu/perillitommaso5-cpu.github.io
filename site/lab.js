@@ -52,7 +52,7 @@ const bugs = {
     },
   },
   link: {
-    text: 'I added a typo to the address of the “Projects” link. A visitor would click it and nothing would happen.',
+    text: 'I added a typo to the address of the “AI projects” link. A visitor would click it and nothing would happen.',
     apply() {
       const link = document.querySelector('.menu a');
       const target = link.getAttribute('href');
