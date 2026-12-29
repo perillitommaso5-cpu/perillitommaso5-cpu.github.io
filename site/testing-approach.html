@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing Approach – Tommaso Perilli</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="My approach to testing and test automation, with examples from my projects.">
+  <meta name="theme-color" content="#1c1e22">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Testing Approach – Tommaso Perilli">
+  <meta property="og:description" content="My approach to testing and test automation, with examples from my projects.">
+  <meta property="og:url" content="https://perillitommaso5-cpu.github.io/testing-approach.html">
+  <meta property="og:image" content="https://perillitommaso5-cpu.github.io/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://perillitommaso5-cpu.github.io/testing-approach.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="approach.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="page-head">
+    <nav class="menu" aria-label="Main">
+      <a href="index.html">← Home</a>
+      <a href="testing-approach.html" aria-current="page">Testing Approach</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <h1>Testing Approach</h1>
+    <p>My approach to testing and test automation, with examples from my projects.</p>
+  </header>
+
+  <main id="main">
+    <section class="sim" aria-labelledby="sim-title">
+      <div class="sim-head">
+        <h2 id="sim-title">Watch a test run, then break it</h2>
+        <p>A simulation in your browser of a Playwright test. The shop and its data are made up.</p>
+        <div class="bar" role="group" aria-label="Choose what happens">
+          <button type="button" data-act="run">Run the test</button>
+          <button type="button" data-act="break">Break something</button>
+          <button type="button" data-act="mutation">Mutation check</button>
+          <button type="button" data-act="repeat">Run it 10 times</button>
+          <button type="button" data-act="leak">Leak a token</button>
+        </div>
+        <p class="say" role="status">Press a button to start.</p>
+      </div>
+      <div class="screens">
+        <div class="win" translate="no" lang="en">
+          <p class="url">shop.example/basket</p>
+          <div class="app">
+            <p class="item"><strong>Coffee beans, 250 g</strong><span>€10.00</span></p>
+            <p class="field"><span>Quantity</span><output data-field="qty">1</output></p>
+            <p class="field"><span>Discount code</span><output data-field="code"></output></p>
+            <p class="order">Place order</p>
+            <p class="confirm" data-field="confirm"></p>
+          </div>
+        </div>
+        <div class="console" translate="no" lang="en">
+          <ol class="code">
+            <li><code>await page.goto('/basket');</code></li>
+            <li><code>await page.getByLabel('Quantity').fill('2');</code></li>
+            <li><code>await page.getByLabel('Discount code').fill('COFFEE10');</code></li>
+            <li><code>await page.getByRole('button', { name: 'Place order' }).click();</code></li>
+            <li><code>await expect(page.getByRole('status')).toContainText('Order confirmed');</code></li>
+            <li><code>await expect(page.getByTestId('total')).toHaveText('€18.00');</code></li>
+          </ol>
+          <ul class="log"><li>Ready.</li></ul>
+        </div>
+      </div>
+      <div class="extra">
+        <div class="diagnosis" hidden>
+          <h3>What kind of failure is it?</h3>
+          <div class="bar">
+            <button type="button" data-cause="bug">Defect in the app</button>
+            <button type="button" data-cause="test">Error in the test</button>
+            <button type="button" data-cause="data">Data problem</button>
+            <button type="button" data-cause="env">Environment problem</button>
+          </div>
+          <p class="answer" role="status"></p>
+        </div>
+        <div class="runs" hidden>
+          <div class="series"><h3>Fixed wait of 300 ms</h3><ol data-series="fixed" translate="no"></ol><p></p></div>
+          <div class="series"><h3>Wait for the confirmation</h3><ol data-series="smart" translate="no"></ol><p></p></div>
+        </div>
+        <figure class="evidence" hidden>
+          <figcaption><strong>Evidence.</strong> <span class="claim"></span></figcaption>
+          <div class="shot" translate="no" lang="en" aria-hidden="true"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band cases" aria-labelledby="cases-title">
+      <h2 id="cases-title">Real cases from my projects</h2>
+      <div class="case-grid">
+        <article>
+          <h3>Ask an AI more than once</h3>
+          <p class="quote">Refurbished Aurora, faulty after 14 months: is it still under warranty?</p>
+          <p>Expected: no, the warranty lasts 12 months.</p>
+          <p class="bad">The chatbot said: “Yes, the product is still under warranty.”</p>
+          <p class="five" role="img" aria-label="5 of 5 answers failed"><i></i><i></i><i></i><i></i><i></i></p>
+          <p><a class="more" href="chatbot.html">Open the Chatbot project</a></p>
+        </article>
+        <article>
+          <h3>Link every test to a requirement</h3>
+          <p class="squares" role="img" aria-label="28 requirements: 6 compliant, 4 partial, 8 designed and not built, 10 not compliant"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="part"></i><i class="part"></i><i class="part"></i><i class="part"></i><i class="design"></i><i class="design"></i><i class="design"></i><i class="design"></i><i class="design"></i><i class="design"></i><i class="design"></i><i class="design"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i></p>
+          <ul class="legend"><li class="ok">6 compliant</li><li class="part">4 partial</li><li class="design">8 designed, not built</li><li class="no">10 not compliant</li></ul>
+          <p class="bad">The declaration of conformity cannot be signed.</p>
+          <p><a class="more" href="technical-file.html">Open the AI Act file</a></p>
+        </article>
+        <article>
+          <h3>Say no when the evidence says no</h3>
+          <p>High-income people the model found:</p>
+          <p class="meter"><span>Men</span><b style="width:60.9%"></b><em>60.9%</em></p>
+          <p class="meter low"><span>Women</span><b style="width:54.2%"></b><em>54.2%</em></p>
+          <p class="bad">Release not approved.</p>
+          <p><a class="more" href="fairness.html">Open the Fairness project</a></p>
+        </article>
+        <article>
+          <h3>Test with bad data too</h3>
+          <p>The job is missing from the data. The model may lose at most 3 points.</p>
+          <p class="meter"><span>Limit</span><b style="width:60%"></b><em>3</em></p>
+          <p class="meter low"><span>Measured</span><b style="width:94%"></b><em>4.7</em></p>
+          <p class="bad">Not approved.</p>
+          <p><a class="more" href="robustness.html">Open the Robustness project</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="band habits" aria-labelledby="habits-title">
+      <h2 id="habits-title">How a script gets into the suite</h2>
+      <p class="lead">Six steps, for every script. The example is the shop test above.</p>
+      <button type="button" class="follow">Follow the script</button>
+      <ol class="path">
+        <li>
+          <h3>Start from the risk</h3>
+          <p>What the change touches and what could go wrong.</p>
+          <p class="artefact" translate="no" lang="en">risk: wrong total</p>
+        </li>
+        <li>
+          <h3>Draft the script</h3>
+          <p>AI helps me write it. I check every output.</p>
+          <p class="artefact" translate="no" lang="en">checkout.spec.ts · draft</p>
+        </li>
+        <li>
+          <h3>Compare</h3>
+          <p>With the manual test and with the requirement.</p>
+          <p class="artefact" translate="no" lang="en">manual test ↔ script ↔ requirement</p>
+        </li>
+        <li>
+          <h3>Try to break it</h3>
+          <p>I make it fail on purpose, then run it several times.</p>
+          <p class="artefact" translate="no" lang="en">✗ with the bug · ✓ 10 of 10</p>
+        </li>
+        <li>
+          <h3>Review</h3>
+          <p>I read it before it goes in.</p>
+          <p class="artefact" translate="no" lang="en">reviewed ✓</p>
+        </li>
+        <li>
+          <h3>Join the suite</h3>
+          <p>Only now it runs with the other tests.</p>
+          <p class="artefact" translate="no" lang="en">+ checkout.spec.ts</p>
+        </li>
+      </ol>
+    </section>
+    <p class="next"><a class="more" href="index.html#projects">See my projects</a> <a class="more" href="index.html#contact">Contact me</a></p>
+  </main>
+
+  <footer>
+    <p>I built this site with the help of AI. <a href="https://github.com/perillitommaso5-cpu/perillitommaso5-cpu.github.io">Read how on GitHub.</a></p>
+  </footer>
+  <script src="i18n.js"></script>
+</body>
+</html>

@@ -89,3 +89,12 @@ test('the GitHub pages exist', { tag: '@online' }, async ({ page, request }) => 
     expect.soft(response.status(), url).toBe(200);
   }
 });
+
+test('"Testing Approach" opens its own page from the menu and from the first page', async ({ page }) => {
+  for (const link of [page.getByRole('navigation').getByRole('link', { name: 'Testing Approach' }), page.getByRole('link', { name: 'See my testing approach' })]) {
+    await page.goto('index.html');
+    await link.click();
+    await expect(page).toHaveURL(/testing-approach\.html/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Testing Approach');
+  }
+});
