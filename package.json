@@ -1,0 +1,19 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "http-server site -p 4173 -c-1 --silent",
+    "test": "playwright test",
+    "test:offline": "playwright test --grep-invert @online",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "http-server": "^14.1.1",
+    "pdfjs-dist": "^6.5.438",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,77 @@
+import { test, expect } from '@playwright/test';
+
+const github = 'https://github.com/perillitommaso5-cpu';
+const projects = [
+  { heading: 'Testing an AI chatbot', url: `${github}/tostalba-chatbot` },
+  { heading: 'Is a loan model fair?', url: `${github}/ai-fairness-audit-adult` },
+  { heading: 'Does the model work with imperfect data?', url: `${github}/ai-robustness-test-adult` },
+  { heading: 'A technical file for the EU AI Act', url: `${github}/ai-technical-file-credit-model` },
+];
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+});
+
+for (const name of ['Projects', 'Skills', 'Experience', 'Contact']) {
+  test(`the menu link "${name}" goes to its section`, async ({ page }) => {
+    await page.getByRole('navigation').getByRole('link', { name }).click();
+    await expect(page.getByRole('heading', { name, exact: true })).toBeInViewport();
+  });
+}
+
+test('every link inside the page has a target', async ({ page }) => {
+  const missing = await page.locator('a[href^="#"]').evaluateAll((links) =>
+    links.map((link) => link.getAttribute('href')!).filter((href) => !document.getElementById(href.slice(1))),
+  );
+  expect(missing).toEqual([]);
+});
+
+for (const { heading, url } of projects) {
+  test(`the project "${heading}" links to its own repository`, async ({ page }) => {
+    const project = page.getByRole('article').filter({ has: page.getByRole('heading', { name: heading }) });
+    await expect(project.getByRole('link')).toHaveAttribute('href', url);
+  });
+}
+
+test('the contact links are correct', async ({ page }) => {
+  const contact = page.getByRole('region', { name: 'Contact' });
+  await expect(contact.getByRole('link', { name: 'perillitommaso@yahoo.it' })).toHaveAttribute('href', 'mailto:perillitommaso@yahoo.it');
+  await expect(contact.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/tommasoperilli');
+  await expect(contact.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', github);
+});
+
+test('the footer links to the code of this site', async ({ page }) => {
+  await expect(page.getByRole('link', { name: 'Read how on GitHub.' })).toHaveAttribute('href', `${github}/perillitommaso5-cpu.github.io`);
+});
+
+test('both CV buttons open a PDF', async ({ page, request }) => {
+  const buttons = page.getByRole('link', { name: 'Download my CV (PDF)' });
+  await expect(buttons).toHaveCount(2);
+  for (const button of await buttons.all()) {
+    const response = await request.get((await button.getAttribute('href'))!);
+    expect(response.status()).toBe(200);
+    expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
+  }
+});
+
+test('the page loads without errors', async ({ context }) => {
+  const page = await context.newPage();
+  const problems: string[] = [];
+  page.on('console', (message) => { if (message.type() === 'error') problems.push(message.text()); });
+  page.on('pageerror', (error) => problems.push(error.message));
+  page.on('requestfailed', (request) => problems.push(request.url()));
+  page.on('response', (response) => { if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`); });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  expect(problems).toEqual([]);
+});
+
+// LinkedIn refuses automatic visits, so only the GitHub pages are opened.
+test('the GitHub pages exist', { tag: '@online' }, async ({ page, request }) => {
+  test.skip(test.info().project.name !== 'computer', 'Once is enough');
+  const urls = await page.locator('a[href^="https://github.com/"]').evaluateAll((links) => [...new Set(links.map((link) => (link as HTMLAnchorElement).href))]);
+  expect(urls).toHaveLength(6);
+  for (const url of urls) {
+    const response = await request.get(url);
+    expect.soft(response.status(), url).toBe(200);
+  }
+});
