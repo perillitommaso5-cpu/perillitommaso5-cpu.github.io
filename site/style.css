@@ -349,3 +349,23 @@ footer a { color: var(--pale); }
   html { scroll-behavior: auto; }
   .ray { animation: none; }
 }
+
+/* Language switch */
+.lang { display: inline-flex; gap: 4px; align-items: center; }
+.lang button { min-width: 44px; min-height: 44px; padding: 0 8px; border: 1px solid transparent; border-radius: 999px; background: none; color: inherit; font: 600 15px/1 var(--sans); cursor: pointer; }
+.lang button:hover { border-color: var(--brass); }
+.lang button[aria-pressed="true"] { border-color: var(--brass); color: var(--brass); }
+.lang button:focus-visible { outline: 3px solid var(--pale); outline-offset: 2px; }
+@media (max-width: 479px) {
+  /* The menu and the language switch stay on one line on a phone. */
+  .menu { gap: 0 6px; padding-left: 6px; padding-right: 6px; font-size: 15px; }
+  .lang { gap: 0; }
+  .drop ul { left: 0; }
+  .lang button { min-width: 32px; padding: 0 3px; font-size: 15px; }
+}
+/* The language switch sits at the right edge of the page. */
+.menu { position: relative; }
+.lang { margin-left: auto; }
+@media (min-width: 720px) {
+  .lang { position: absolute; top: 14px; right: clamp(16px, 2.5vw, 40px); margin: 0; }
+}

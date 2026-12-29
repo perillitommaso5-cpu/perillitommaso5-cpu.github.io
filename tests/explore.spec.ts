@@ -12,7 +12,7 @@ test('the arch has one failed question for every gold ray, with the same number 
   const shown: number[] = [];
   for (let i = 0; i < 14; i++) {
     await next.click();
-    shown.push(Number((await card.innerText()).match(/wrong (\d) times/i)![1]));
+    shown.push(Number((await card.innerText()).match(/wrong (\d) times?/i)![1]));
   }
   expect(shown.sort()).toEqual(goldPerRay.filter((gold) => gold > 0).sort());
   expect(shown.reduce((sum, times) => sum + times, 0)).toBe(39);

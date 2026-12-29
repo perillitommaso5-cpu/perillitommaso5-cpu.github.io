@@ -36,7 +36,7 @@ function select(index) {
   card.textContent = '';
   const found = failed.findIndex(([ray]) => ray === index);
   const [, times, question, ...rest] = failed[found];
-  add('p', `Failed question ${found + 1} of ${failed.length} · wrong ${times} times out of 5`, 'label hot');
+  add('p', `Failed question ${found + 1} of ${failed.length} · wrong ${times} ${times === 1 ? 'time' : 'times'} out of 5`, 'label hot');
   add('p', question, 'question');
   for (let i = 0; i < rest.length; i += 2) {
     add('p', rest[i], 'label');
