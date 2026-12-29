@@ -44,6 +44,11 @@ test('the footer links to the code of this site', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Read how on GitHub.' })).toHaveAttribute('href', `${github}/perillitommaso5-cpu.github.io`);
 });
 
+test('the testing section links to the tests', async ({ page }) => {
+  const section = page.getByRole('region', { name: 'How this site is tested' });
+  await expect(section.getByRole('link', { name: 'See the tests on GitHub' })).toHaveAttribute('href', `${github}/perillitommaso5-cpu.github.io/tree/main/tests`);
+});
+
 test('both CV buttons open a PDF', async ({ page, request }) => {
   const buttons = page.getByRole('link', { name: 'Download my CV (PDF)' });
   await expect(buttons).toHaveCount(2);
@@ -69,7 +74,7 @@ test('the page loads without errors', async ({ context }) => {
 test('the GitHub pages exist', { tag: '@online' }, async ({ page, request }) => {
   test.skip(test.info().project.name !== 'computer', 'Once is enough');
   const urls = await page.locator('a[href^="https://github.com/"]').evaluateAll((links) => [...new Set(links.map((link) => (link as HTMLAnchorElement).href))]);
-  expect(urls).toHaveLength(6);
+  expect(urls).toHaveLength(7);
   for (const url of urls) {
     const response = await request.get(url);
     expect.soft(response.status(), url).toBe(200);

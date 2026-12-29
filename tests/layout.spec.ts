@@ -34,7 +34,7 @@ test('the name does not touch the dots', async ({ page }) => {
     const range = document.createRange();
     range.selectNodeContents(document.querySelector('h1')!);
     const lines = [...range.getClientRects()].filter((line) => line.width > 0);
-    return [...document.querySelectorAll('.dome circle')].filter((dot) => {
+    return [...document.querySelectorAll('.hero .dome circle')].filter((dot) => {
       const d = dot.getBoundingClientRect();
       return lines.some((l) => d.right > l.left && d.left < l.right && d.bottom > l.top && d.top < l.bottom);
     }).length;
@@ -52,7 +52,7 @@ test('text is large enough to read', async ({ page }) => {
 
 test('buttons and menu are easy to tap', async ({ page }) => {
   await page.goto('/');
-  for (const link of await page.locator('nav a, .button, .more, .links a').all()) {
+  for (const link of await page.locator('nav a, .button, .more, .links a, .lab button, .steps button').all()) {
     const box = await link.boundingBox();
     expect.soft(box!.height, await link.innerText()).toBeGreaterThanOrEqual(44);
   }

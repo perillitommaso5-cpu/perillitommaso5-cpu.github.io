@@ -18,9 +18,9 @@ async function readCv(): Promise<string> {
 
 test('the arch shows the real results: 500 answers, 39 failed', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.ray')).toHaveCount(100);
-  await expect(page.locator('.dome circle')).toHaveCount(500);
-  await expect(page.locator('.dome circle.x')).toHaveCount(39);
+  await expect(page.locator('.hero .ray')).toHaveCount(100);
+  await expect(page.locator('.hero .dome circle')).toHaveCount(500);
+  await expect(page.locator('.hero .dome circle.x')).toHaveCount(39);
 });
 
 test('the drawings match the numbers in the text', async ({ page }) => {

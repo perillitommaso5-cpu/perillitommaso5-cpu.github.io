@@ -6,7 +6,8 @@ It is one page with my projects, skills, experience and CV. I am Tommaso Perilli
 
 ## How it is made
 
-- Plain HTML and CSS. There is no JavaScript and no framework, so the page is light and fast.
+- Plain HTML and CSS, with no framework, so the page is light and fast.
+- A few small scripts add the live checks, the chatbot results you can explore, the drawings that appear on scroll and the date of the last test run. The page works without them.
 - The fonts are in this repository. The page does not load anything from other sites.
 - The arch around my name shows real test results from [my chatbot project](https://github.com/perillitommaso5-cpu/tostalba-chatbot). Each ray is one question, asked 5 times. The 39 gold dots are the failed answers, out of 500.
 
@@ -19,6 +20,8 @@ The tests use Playwright and TypeScript. They run on Chrome for desktop, on a si
 | `links.spec.ts` | The menu, the project links, the contact links and the CV download work |
 | `layout.spec.ts` | Nothing is wider than the screen from 320 to 1920 pixels, and buttons are easy to tap |
 | `accessibility.spec.ts` | No problems found by axe, correct headings, keyboard use, reduced motion |
+| `lab.spec.ts` | The live checks on the page pass, and they fail when a bug is added |
+| `explore.spec.ts` | The explorable arch matches the real numbers, and motion respects your settings |
 | `content.spec.ts` | The drawings match the real numbers, and there is no phone number in the page or in the CV |
 
 GitHub Actions runs the tests on every change. If a test fails, the new version is not published.

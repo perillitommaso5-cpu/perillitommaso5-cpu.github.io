@@ -42,7 +42,7 @@ test('the arch has a text description', async ({ page }) => {
 test('the animation is off for people who ask for less motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.locator('.ray').first()).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.hero .ray').first()).toHaveCSS('animation-name', 'none');
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
 });
 

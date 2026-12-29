@@ -17,6 +17,10 @@
   <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="lab.js" defer></script>
+  <script src="explore.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="last-run.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -147,10 +151,21 @@
       </div>
     </div>
 
-    <p class="caption"><a href="#chatbot">Testing an AI chatbot</a>: 461 of 500 answers passed and <strong>39 failed</strong>. Each ray is one question, asked 5 times.</p>
+    <p class="caption"><a href="#chatbot">Testing an AI chatbot</a>: 461 of 500 answers passed and <strong>39 failed</strong>. Each ray is one question, asked 5 times. <a href="#explore">Look inside</a></p>
   </header>
 
   <main id="main">
+    <section class="band explore" id="explore" aria-labelledby="explore-title" hidden>
+      <h2 id="explore-title">Look inside the test</h2>
+      <p class="lead">Tap a gold ray, or step through the 14 questions the chatbot got wrong. The shop, Tostalba, is fictional, and the test was in Italian.</p>
+      <div class="arch"></div>
+      <div class="card" aria-live="polite"></div>
+      <div class="steps">
+        <button type="button" data-step="-1">Previous failed</button>
+        <button type="button" data-step="1">Next failed</button>
+      </div>
+    </section>
+
     <section id="projects" aria-labelledby="projects-title">
       <div class="band projects-head">
         <h2 id="projects-title">Projects</h2>
@@ -251,6 +266,41 @@
           <a class="more" href="https://github.com/perillitommaso5-cpu/ai-technical-file-credit-model">View the technical file on GitHub</a>
         </div>
       </article>
+    </section>
+
+    <section class="band testing" id="testing" aria-labelledby="testing-title">
+      <h2 id="testing-title">How this site is tested</h2>
+      <p class="lead">I treat this site like any other software: every change is tested before it goes online.</p>
+      <p class="last-run" hidden></p>
+      <div class="lab" hidden>
+        <h3>Break this page and watch the tests catch it</h3>
+        <p>1. Choose a problem to create. 2. See what changes. 3. See which check fails.</p>
+        <div class="choices" role="group" aria-label="Choose a problem">
+          <button type="button" data-bug="wide" aria-pressed="false"><strong>Break the layout</strong><span>One part gets wider than your screen</span></button>
+          <button type="button" data-bug="link" aria-pressed="false"><strong>Break a menu link</strong><span>“Projects” no longer goes anywhere</span></button>
+          <button type="button" data-bug="cv" aria-pressed="false"><strong>Lose the CV file</strong><span>The download button points to nothing</span></button>
+        </div>
+        <div class="screen">
+          <div class="view" data-view="wide"><div class="fake-phone" aria-hidden="true"><i></i><i></i><i></i><i class="block"></i></div></div>
+          <div class="view" data-view="link" hidden><p class="fake-menu"><span>Projects</span><span>Skills</span><span>Experience</span><span>Contact</span></p><p class="address">Projects → <code></code></p></div>
+          <div class="view" data-view="cv" hidden><p class="fake-button">Download my CV (PDF)</p><p class="address">File: <code></code></p></div>
+          <p class="explain" aria-live="polite"></p>
+        </div>
+        <div class="buttons">
+          <button type="button" class="button solid" data-run>Run the checks</button>
+          <button type="button" class="button" data-reset disabled>Fix the problem</button>
+        </div>
+        <ul class="checks"></ul>
+        <p class="summary" role="status"></p>
+        <p class="note">These are six small checks that run in your browser. The full tests are on GitHub.</p>
+      </div>
+      <div>
+        <div class="row"><h3>Automation</h3><p>Playwright and TypeScript tests run on GitHub Actions at every change. If one test fails, the new version is not published.</p></div>
+        <div class="row"><h3>Devices</h3><p>Chrome on a computer, a simulated Android phone and a simulated iPhone.</p></div>
+        <div class="row"><h3>What they check</h3><p>Links and CV download, layout from 320 to 1920 pixels, accessibility, and that the drawings match the real numbers.</p></div>
+        <div class="row"><h3>A bug they caught</h3><p>On laptops with a low screen, the main buttons were cut off. A test found it before the site went online.</p></div>
+      </div>
+      <a class="more" href="https://github.com/perillitommaso5-cpu/perillitommaso5-cpu.github.io/tree/main/tests">See the tests on GitHub</a>
     </section>
 
     <section class="band skills" id="skills" aria-labelledby="skills-title">
