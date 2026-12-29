@@ -2,11 +2,11 @@ import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('chatbot.html');
 });
 
 test('the arch has one failed question for every gold ray, with the same number of errors', async ({ page }) => {
-  const goldPerRay = await page.locator('.hero .ray').evaluateAll((rays) => rays.map((ray) => ray.querySelectorAll('.x').length));
+  const goldPerRay = await page.locator('.explore .ray').evaluateAll((rays) => rays.map((ray) => ray.querySelectorAll('.x').length));
   const card = page.locator('.explore .card');
   const next = page.getByRole('button', { name: 'Next failed' });
   const shown: number[] = [];
@@ -32,7 +32,7 @@ test('only the failed questions can be opened by tapping the arch', async ({ pag
 test('drawings appear on scroll only for people who accept motion', async ({ page }) => {
   await expect(page.locator('.wait, .go')).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.reload();
+  await page.goto('/');
   const drawing = page.locator('.panel svg').first();
   await expect(drawing).toHaveClass('wait');
   await drawing.scrollIntoViewIfNeeded();
@@ -40,6 +40,8 @@ test('drawings appear on scroll only for people who accept motion', async ({ pag
 });
 
 test('the result of the last test run is shown when it exists', async ({ page }) => {
+  await page.route('**/results.json', (route) => route.fulfill({ json: {} }));
+  await page.goto('/');
   await expect(page.locator('.last-run')).toBeHidden();
   await page.route('**/results.json', (route) => route.fulfill({ json: { date: '2027-01-02T10:00:00Z', passed: 12, url: 'https://example.com/run' } }));
   await page.reload();

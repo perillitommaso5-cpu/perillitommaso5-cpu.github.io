@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Does the model work with imperfect data? – Tommaso Perilli</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Not approved: the model gets worse when the job is missing.">
+  <meta name="theme-color" content="#1c1e22">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Does the model work with imperfect data? – Tommaso Perilli">
+  <meta property="og:description" content="Not approved: the model gets worse when the job is missing.">
+  <meta property="og:url" content="https://perillitommaso5-cpu.github.io/robustness.html">
+  <meta property="og:image" content="https://perillitommaso5-cpu.github.io/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://perillitommaso5-cpu.github.io/robustness.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="projects.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="page-head">
+    <nav class="menu" aria-label="Main">
+      <a href="index.html">← Home</a>
+        <a href="chatbot.html">Chatbot</a>
+        <a href="fairness.html">Fairness</a>
+        <a href="robustness.html" aria-current="page">Robustness</a>
+        <a href="technical-file.html">AI Act file</a>
+        <a href="home-design.html">Home design</a>
+    </nav>
+    <h1>Does the model work with imperfect data?</h1>
+    <p>Not approved: the model gets worse when the job is missing.</p>
+  </header>
+
+  <main id="main">
+    <div class="project">
+      <div class="panel">
+          <!-- Line length: 52 units for each percentage point. -->
+          <svg viewBox="0 45 480 355" aria-hidden="true">
+            <path d="M60 60H420" stroke="#989ca3" stroke-width="2"/>
+            <path d="M60 216H420" stroke="#989ca3" stroke-width="1.5" stroke-dasharray="3 7"/>
+            <path d="M160 60V216" stroke="#cfd1d4" stroke-width="3"/><circle cx="160" cy="216" r="17" fill="#cfd1d4"/>
+            <path d="M320 60V304.4" stroke="#e3bd7f" stroke-width="3"/><circle cx="320" cy="304.4" r="17" fill="#e3bd7f"/>
+            <text class="big" x="160" y="272" font-size="30">3 points</text>
+            <text class="small" x="160" y="298">Limit</text>
+            <text class="big hot" x="320" y="356" font-size="30">4.7 points</text>
+            <text class="small" x="320" y="381">Drop with missing job data</text>
+          </svg>
+        </div>
+      <div class="story">
+          <dl>
+            <div><dt>Problem</dt><dd>Real data has mistakes and empty fields. The same loan model should still give reliable answers.</dd></div>
+            <div><dt>Approach</dt><dd>I added small errors, removed some data, changed single details and tried unusual cases.</dd></div>
+            <div><dt>Execution</dt><dd>I measured the natural variation of the results first, as a yardstick. I set the pass criteria before running the tests.</dd></div>
+            <div class="result"><dt>Result</dt><dd>Robustness not approved. The model handled small errors in age and working hours well. When the job was missing for 20% of people, it found fewer people with a high income: down 4.7 points, with a limit of 3.</dd></div>
+            <div><dt>Tools</dt><dd>Python</dd></div>
+          </dl>
+          <a class="more" href="https://github.com/perillitommaso5-cpu/ai-robustness-test-adult">View the robustness project on GitHub</a>
+        </div>
+      <div class="try" data-try="robustness" hidden>
+          <h2>Stress the model</h2>
+          <p class="hint">Choose what happens to the data and see the result of the test.</p>
+          <div class="choice-row" role="group" aria-label="Test">
+            <button type="button" aria-pressed="false" data-big="Passed" data-verdict="good" data-text="I changed age and working hours by 5%. The share of high earners found moved by only 0.1 points.">Small errors</button>
+            <button type="button" aria-pressed="false" data-big="Failed" data-verdict="bad" data-text="The job was empty for 20% of people. The model found fewer high earners: down 4.7 points, with a limit of 3.">Missing job</button>
+            <button type="button" aria-pressed="false" data-big="Passed" data-verdict="good" data-text="An irrelevant change should not change the decision. Only 0.38% of decisions changed.">One more hour a week</button>
+            <button type="button" aria-pressed="false" data-big="Passed" data-verdict="good" data-text="With $5,000 more, no person got a worse result: 0 violations.">More capital gain</button>
+            <button type="button" aria-pressed="false" data-big="Failed" data-verdict="bad" data-text="Swapping only this word changed 11.3% and 12.6% of decisions.">Husband ↔ Wife</button>
+            <button type="button" aria-pressed="false" data-big="4 of 8" data-verdict="bad" data-text="4 answers out of 8 were unreasonable. A 17-year-old with a doctorate got a 68% probability, with no warning.">Unusual cases</button>
+          </div>
+          <div class="outcome" aria-live="polite"><p class="big-number"></p><p class="detail"></p></div>
+        </div>
+      <section class="how" aria-labelledby="how-title">
+        <h2 id="how-title">How I did it</h2>
+        <ol class="how-steps">
+          <li>
+            <h3>Measure the natural variation first</h3>
+            <p>I trained the same model on 5 different splits of the data. Recall moves by about 1.6 points by chance alone, so smaller changes mean little.</p>
+            <figure><figcaption>Python (comments in Italian)</figcaption><pre><code>for seme in range(5):
+    Xa, Xb, ya, yb = train_test_split(X_modello, y, test_size=0.3, random_state=seme, stratify=y)
+    m = crea_modello().fit(Xa, ya)
+    risultati.append(recall_score(yb, m.predict(Xb)))</code></pre></figure>
+          </li>
+          <li>
+            <h3>Damage the data on purpose</h3>
+            <p>I added noise to age and working hours, and removed the job for a share of people, to see where the model gets worse.</p>
+            <figure><figcaption>Python</figcaption><pre><code>def togli_valori(X_dati, colonna, quota, seme):
+    # Cancella il valore di una colonna per una quota casuale di persone
+    rng = np.random.default_rng(seme)
+    X_nuovo = X_dati.copy()
+    da_togliere = rng.random(len(X_nuovo)) &lt; quota
+    X_nuovo.loc[da_togliere, colonna] = np.nan
+    return X_nuovo</code></pre></figure>
+          </li>
+          <li>
+            <h3>Change one detail at a time</h3>
+            <p>These are metamorphic tests: you do not need to know the right answer, only how the answer should change.</p>
+            <figure><figcaption>Python</figcaption><pre><code># 4a Indifferenza: una ora in più
+X_4a = X_test.copy()
+X_4a["hours-per-week"] = X_4a["hours-per-week"] + 1
+cambiate = (modello.predict(X_4a) != decisioni_base).sum()
+
+# 4b Monotonia: più reddito da capitale
+X_4b = X_test.copy()
+X_4b["capital-gain"] = X_4b["capital-gain"] + 5000
+violazioni = (modello.predict_proba(X_4b)[:, 1] &lt; prob_base - 1e-9).sum()
+print(f"4b Monotonia: casi in cui la probabilità scende con +5.000 dollari: {violazioni} su {n}")</code></pre></figure>
+          </li>
+          <li>
+            <h3>Try unusual people</h3>
+            <p>I built cases by hand. A 17-year-old with a doctorate got a 68% probability of a high income, with no warning.</p>
+            <table><caption>Three of the results</caption><thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Job missing for 20% of people</td><td>−4.7 points, limit 3</td></tr><tr><td>Husband and Wife swapped</td><td>11.3% and 12.6% changed</td></tr><tr><td>Unusual cases</td><td>4 unreasonable answers out of 8</td></tr></tbody></table>
+          </li>
+        </ol>
+        <p class="limits"><strong>Limits.</strong> Only some kinds of damage were tested. The model is a single linear one, and the unusual cases were chosen by hand.</p>
+      </section>
+    </div>
+    <p class="next"><a class="more" href="technical-file.html">Next project: AI Act file</a> <a class="more" href="index.html#contact">Contact me</a></p>
+  </main>
+
+  <footer>
+    <p>I built this site with the help of AI. <a href="https://github.com/perillitommaso5-cpu/perillitommaso5-cpu.github.io">Read how on GitHub.</a></p>
+  </footer>
+</body>
+</html>

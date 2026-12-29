@@ -52,7 +52,7 @@ const bugs = {
     },
   },
   link: {
-    text: 'I added a typo to the address of the “AI projects” link. A visitor would click it and nothing would happen.',
+    text: 'I added a typo to the address of the “Projects” link. A visitor would click it and nothing would happen.',
     apply() {
       const link = document.querySelector('.menu a');
       const target = link.getAttribute('href');
@@ -141,3 +141,8 @@ resetButton.addEventListener('click', () => {
   run();
 });
 lab.hidden = false;
+
+// Escape closes the list of projects in the menu.
+const drop = document.querySelector('.drop');
+drop.addEventListener('keydown', (event) => { if (event.key === 'Escape') drop.classList.add('closed'); });
+['mouseleave', 'focusout'].forEach((type) => drop.addEventListener(type, () => drop.classList.remove('closed')));

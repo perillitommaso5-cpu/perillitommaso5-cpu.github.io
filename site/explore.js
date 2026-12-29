@@ -19,11 +19,7 @@ const failed = [
 
 const explore = document.querySelector('.explore');
 const card = explore.querySelector('.card');
-const arch = document.querySelector('.hero .dome').cloneNode(true);
-arch.removeAttribute('role');
-arch.removeAttribute('aria-label');
-arch.setAttribute('aria-hidden', 'true');
-explore.querySelector('.arch').append(arch);
+const arch = explore.querySelector('.dome');
 const rays = [...arch.querySelectorAll('.ray')];
 let current = 96;
 

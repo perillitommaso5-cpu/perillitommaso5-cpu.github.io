@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Is a loan model fair? – Tommaso Perilli</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Release not approved: the model found fewer women than men with a high income.">
+  <meta name="theme-color" content="#1c1e22">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Is a loan model fair? – Tommaso Perilli">
+  <meta property="og:description" content="Release not approved: the model found fewer women than men with a high income.">
+  <meta property="og:url" content="https://perillitommaso5-cpu.github.io/fairness.html">
+  <meta property="og:image" content="https://perillitommaso5-cpu.github.io/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://perillitommaso5-cpu.github.io/fairness.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="projects.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="page-head">
+    <nav class="menu" aria-label="Main">
+      <a href="index.html">← Home</a>
+        <a href="chatbot.html">Chatbot</a>
+        <a href="fairness.html" aria-current="page">Fairness</a>
+        <a href="robustness.html">Robustness</a>
+        <a href="technical-file.html">AI Act file</a>
+        <a href="home-design.html">Home design</a>
+    </nav>
+    <h1>Is a loan model fair?</h1>
+    <p>Release not approved: the model found fewer women than men with a high income.</p>
+  </header>
+
+  <main id="main">
+    <div class="project">
+      <div class="panel">
+          <svg viewBox="0 110 480 240" aria-hidden="true">
+            <g class="arcs">
+              <path class="track" d="M40 330A200 200 0 0 1 440.0 330.0"/><path class="light" d="M40 330A200 200 0 0 1 307.2 141.6"/>
+              <path class="track" d="M90 330A150 150 0 0 1 390.0 330.0"/><path class="brass" d="M90 330A150 150 0 0 1 259.7 181.3"/>
+            </g>
+            <text class="big" x="170" y="300" font-size="38">60.9%</text>
+            <text class="small" x="170" y="326">Men</text>
+            <text class="big hot" x="310" y="300" font-size="38">54.2%</text>
+            <text class="small" x="310" y="326">Women</text>
+          </svg>
+          <p>High-income people the model found</p>
+        </div>
+      <div class="story">
+          <dl>
+            <div><dt>Problem</dt><dd>A bank uses a model to decide who receives a loan offer. The model predicts who has a high income, and it may work better for some groups than for others.</dd></div>
+            <div><dt>Approach</dt><dd>I compared the results for men and women, and for different ethnic groups. I set the pass criteria before I looked at the group results.</dd></div>
+            <div><dt>Execution</dt><dd>I trained a simple model on 48,842 records from the 1994 US Census, without sex and race as inputs, and measured each group with Fairlearn.</dd></div>
+            <div class="result"><dt>Result</dt><dd>Release not approved. The model correctly found 60.9% of the men with a high income, but only 54.2% of the women.</dd></div>
+            <div><dt>Tools</dt><dd>Python, Fairlearn</dd></div>
+          </dl>
+          <a class="more" href="https://github.com/perillitommaso5-cpu/ai-fairness-audit-adult">View the fairness project on GitHub</a>
+        </div>
+      <div class="try" data-try="fairness" hidden>
+          <h2>Who does the model find?</h2>
+          <p class="hint">Choose a group. Each dot is about 1 in 100 people with a high income.</p>
+          <div class="choice-row" role="group" aria-label="Group">
+            <button type="button" aria-pressed="false" data-big="60.9%" data-verdict="" data-text="The model found 60.9% of the men with a high income." data-lit="61">Men</button>
+            <button type="button" aria-pressed="false" data-big="54.2%" data-verdict="bad" data-text="The model found 54.2% of the women with a high income: 6.6 points less than men." data-lit="54">Women</button>
+            <button type="button" aria-pressed="false" data-big="60.3%" data-verdict="" data-text="The model found 60.3% of the White people with a high income." data-lit="60">White people</button>
+            <button type="button" aria-pressed="false" data-big="53.7%" data-verdict="bad" data-text="The model found 53.7% of the Black people with a high income." data-lit="54">Black people</button>
+          </div>
+          <div class="people" aria-hidden="true"></div>
+          <div class="outcome" aria-live="polite"><p class="big-number"></p><p class="detail"></p></div>
+        </div>
+      <section class="how" aria-labelledby="how-title">
+        <h2 id="how-title">How I did it</h2>
+        <ol class="how-steps">
+          <li>
+            <h3>Start from public data</h3>
+            <p>The data set describes 48,842 people from the 1994 US Census. The model predicts who earns more than $50,000 a year.</p>
+            <figure><figcaption>Python (comments in Italian)</figcaption><pre><code>dati = fetch_adult(as_frame=True)
+X = dati.data                                   # le caratteristiche delle persone
+y = (dati.target == "&gt;50K").astype(int)         # 1 = guadagna più di 50K, 0 = no</code></pre></figure>
+          </li>
+          <li>
+            <h3>Hide sex and race from the model</h3>
+            <p>The model does not receive them. I keep them aside only to measure the results for each group.</p>
+            <figure><figcaption>Python</figcaption><pre><code>gruppi = X[["sex", "race"]]
+X_modello = X.drop(columns=["sex", "race"])
+
+# Divisione 70% addestramento, 30% test (random_state fissa la divisione: risultati ripetibili)
+X_train, X_test, y_train, y_test, gruppi_train, gruppi_test = train_test_split(
+    X_modello, y, gruppi, test_size=0.3, random_state=42, stratify=y
+)</code></pre></figure>
+          </li>
+          <li>
+            <h3>Measure every group</h3>
+            <p>Fairlearn calculates the same measures for each group, so the differences are easy to see.</p>
+            <figure><figcaption>Python</figcaption><pre><code>mf_sesso = MetricFrame(metrics=metriche, y_true=y_test, y_pred=previsioni,
+                       sensitive_features=gruppi_test["sex"])</code></pre></figure>
+          </li>
+          <li>
+            <h3>Decide with the criteria set before</h3>
+            <p>A model that always answers "no" would already be right about 76% of the time, so accuracy alone is not enough.</p>
+            <table><caption>Main results</caption><thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Accuracy</td><td>85.5%</td></tr><tr><td>Recall, all people</td><td>59.8% (minimum 60%)</td></tr><tr><td>Recall, men and women</td><td>60.9% and 54.2%</td></tr><tr><td>Recall, White and Black</td><td>60.3% and 53.7%</td></tr><tr><td>Selection rate, women to men</td><td>0.32</td></tr></tbody></table>
+          </li>
+        </ol>
+        <p class="limits"><strong>Limits.</strong> US data from 1994, one model and one split of the data. Income stands in for creditworthiness. Sex and race were analysed separately.</p>
+      </section>
+    </div>
+    <p class="next"><a class="more" href="robustness.html">Next project: Robustness</a> <a class="more" href="index.html#contact">Contact me</a></p>
+  </main>
+
+  <footer>
+    <p>I built this site with the help of AI. <a href="https://github.com/perillitommaso5-cpu/perillitommaso5-cpu.github.io">Read how on GitHub.</a></p>
+  </footer>
+</body>
+</html>

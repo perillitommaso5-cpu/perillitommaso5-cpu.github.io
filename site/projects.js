@@ -1,52 +1,15 @@
-// One project at a time, chosen from a menu. Without JavaScript all four are shown.
-const projects = [...document.querySelectorAll('#projects .project')];
-const tabs = document.createElement('div');
-tabs.className = 'tabs';
-tabs.setAttribute('role', 'tablist');
-tabs.setAttribute('aria-label', 'Project');
-
-const buttons = projects.map((project) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.id = `tab-${project.id}`;
-  button.textContent = project.dataset.tab;
-  button.setAttribute('role', 'tab');
-  button.setAttribute('aria-controls', project.id);
-  project.setAttribute('role', 'tabpanel');
-  project.setAttribute('aria-labelledby', button.id);
-  tabs.append(button);
-  return button;
+// The three views of the home. Without JavaScript all of them are visible.
+document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+  const buttons = [...gallery.querySelectorAll('[data-show]')];
+  const views = [...gallery.querySelectorAll('[data-view]')];
+  const show = (name) => {
+    buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.show === name)));
+    views.forEach((view) => { view.hidden = view.dataset.view !== name; });
+  };
+  buttons.forEach((button) => button.addEventListener('click', () => show(button.dataset.show)));
+  gallery.querySelector('.choice-row').hidden = false;
+  show('house');
 });
-
-function open(index) {
-  projects.forEach((project, i) => { project.hidden = i !== index; });
-  buttons.forEach((button, i) => {
-    button.setAttribute('aria-selected', String(i === index));
-    button.tabIndex = i === index ? 0 : -1;
-  });
-}
-
-buttons.forEach((button, index) => button.addEventListener('click', () => open(index)));
-tabs.addEventListener('keydown', (event) => {
-  const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-  if (!step) return;
-  const next = (buttons.indexOf(document.activeElement) + step + buttons.length) % buttons.length;
-  open(next);
-  buttons[next].focus();
-});
-
-function fromAddress() {
-  const index = projects.findIndex((project) => `#${project.id}` === location.hash);
-  if (index < 0) return false;
-  open(index);
-  projects[index].scrollIntoView();
-  return true;
-}
-document.querySelector('.projects-head').append(tabs);
-if (!fromAddress()) open(0);
-addEventListener('hashchange', fromAddress);
-// A link to the project already in the address would not fire hashchange.
-document.querySelectorAll('.caption a').forEach((link) => link.addEventListener('click', () => open(0)));
 
 // The thing to try in each project.
 document.querySelectorAll('[data-try]').forEach((block) => {
@@ -73,4 +36,27 @@ document.querySelectorAll('[data-try]').forEach((block) => {
     detail.textContent = 'Of 13 acceptance criteria defined before testing, 4 passed, 8 failed and 1 passed only in part.';
   });
   block.hidden = false;
+});
+
+// The home in 3D: nothing heavy is downloaded until the visitor asks for it.
+document.querySelectorAll('[data-model]').forEach((block) => {
+  const open = block.querySelector('[data-open]');
+  const controls = block.querySelector('.model-controls');
+  const status = block.querySelector('[role="status"]');
+  open.hidden = false;
+  open.addEventListener('click', async () => {
+    open.disabled = true;
+    status.textContent = 'Loading the home…';
+    try {
+      const { show } = await import('./3d/viewer.js');
+      const view = await show(block.querySelector('.stage3d'));
+      controls.querySelectorAll('[data-move]').forEach((button) => button.addEventListener('click', () => view[button.dataset.move]()));
+      controls.hidden = false;
+      open.hidden = true;
+      status.textContent = 'Drag to turn the home. Pinch or scroll to zoom.';
+    } catch {
+      open.disabled = false;
+      status.textContent = 'This browser could not show the 3D model. The pictures below show the same home.';
+    }
+  });
 });

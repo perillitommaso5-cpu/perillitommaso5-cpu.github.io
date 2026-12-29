@@ -2,7 +2,7 @@
 
 This is the code of my personal site: https://perillitommaso5-cpu.github.io
 
-It is one page with my projects, skills, experience and CV. I am Tommaso Perilli, a QA engineer in Bari, Italy.
+The first page has my skills, experience and CV. Each of my five projects has its own page. I am Tommaso Perilli, a QA engineer in Bari, Italy.
 
 ## How it is made
 

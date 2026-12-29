@@ -5,8 +5,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
       target.classList.replace('wait', 'go');
       seen.unobserve(target);
     });
-  }, { threshold: 0.35 });
-  document.querySelectorAll('.panel svg, .explore .arch').forEach((drawing) => {
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.panel svg, .explore .arch, .how-steps li').forEach((drawing) => {
     drawing.classList.add('wait');
     seen.observe(drawing);
   });

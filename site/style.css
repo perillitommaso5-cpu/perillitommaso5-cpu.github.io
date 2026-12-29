@@ -59,6 +59,12 @@ svg { display: block; width: 100%; height: auto; }
 .menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(18px, 3vw, 40px); padding: 14px 24px 22px; }
 .menu a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .menu a:hover { text-decoration: underline; }
+/* The list of projects opens under "AI projects", with the mouse or the keyboard. */
+.drop { position: relative; display: flex; }
+.drop ul { position: absolute; top: 100%; left: -8px; z-index: 2; min-width: 190px; padding: 8px 0; border: 1px solid var(--glow); border-radius: 14px; background: var(--dark-soft); visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
+.drop ul a { display: flex; padding: 0 20px; }
+.drop:hover ul, .drop:focus-within ul { visibility: visible; opacity: 1; }
+.drop.closed ul { visibility: hidden; opacity: 0; }
 /* The arch also follows the screen height, so the buttons stay in the first screen. */
 .stage { display: grid; width: min(87.5vw, 1200px, max(600px, 125vh)); margin: 0 auto; container-type: inline-size; }
 .dome, .intro { grid-area: 1 / 1; }
@@ -91,12 +97,17 @@ h1 { font-size: min(7.3cqw, 80px); line-height: 1; }
 
 /* Projects */
 .projects-head { gap: 18px; padding-bottom: clamp(40px, 5vw, 64px); padding-top: clamp(64px, 8vw, 112px); }
-.project { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); }
+.project { display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 920px) {
+  /* Picture and text always share the whole width: the text sits in the middle of its half. */
+  .project { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project > .story { align-items: center; }
+  .project > .story > * { width: 100%; max-width: 620px; }
+}
 .panel {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
   padding: clamp(32px, 4vw, 56px) 24px; background: var(--dark-soft); color: var(--mist); text-align: center;
 }
-.project:nth-of-type(even) .panel { background: var(--dark); }
 .panel svg { max-width: 480px; }
 .panel text { text-anchor: middle; fill: var(--pale); }
 .panel .big { font-family: var(--serif); letter-spacing: -0.02em; }
@@ -167,14 +178,81 @@ h1 { font-size: min(7.3cqw, 80px); line-height: 1; }
 .summary.blocked { color: var(--brass); }
 .note { color: var(--mist); }
 
-/* Project menu and the thing to try in each project */
-.tabs { display: flex; flex-wrap: wrap; gap: 10px; }
-.tabs button { min-height: 48px; padding: 10px 24px; border: 1px solid #989ca3; border-radius: 999px; background: #fff; color: var(--dark); font: 600 17px/1.4 var(--sans); cursor: pointer; }
-.tabs button[aria-selected="true"] { background: var(--dark); border-color: var(--dark); color: var(--pale); }
-.tabs button:focus-visible { outline: 3px solid var(--dark); outline-offset: 4px; }
-.project[hidden], .try[hidden], .last-run[hidden] { display: none; }
+/* Projects on the first page, one after another: drawing on the left, text on the right */
+.tile { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); }
+.tile:nth-child(even) .panel { background: var(--dark); }
+.tile-text { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: clamp(32px, 5.5vw, 76px) clamp(24px, 5vw, 72px); }
+.tile-text > * { max-width: 540px; }
+.tile h3 { font-size: clamp(32px, 3.4vw, 44px); line-height: 1.08; }
+.tile-text p { font-family: var(--serif); font-size: 23px; line-height: 1.35; }
+
+/* Project pages */
+.page-head { padding-bottom: clamp(40px, 6vw, 80px); background: radial-gradient(ellipse 75% 90% at 50% 100%, var(--glow), var(--dark)); color: var(--pale); text-align: center; }
+.page-head .menu a[aria-current] { color: var(--brass); text-decoration: underline; }
+.page-head h1 { max-width: 16em; margin: clamp(24px, 5vw, 56px) auto 16px; padding: 0 24px; font-size: clamp(40px, 6vw, 80px); line-height: 1.05; }
+.page-head p { max-width: 46ch; margin: 0 auto; padding: 0 24px; font-size: 20px; color: var(--mist); }
+.next { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; padding: 40px 24px; }
+
+/* How each project was done: numbered steps on a line */
+.how { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 40px; padding: clamp(56px, 8vw, 112px) 24px; background: var(--dark); color: var(--pale); }
+.how h2 { font-size: clamp(36px, 4.4vw, 60px); }
+.how-steps { width: 100%; max-width: 820px; counter-reset: step; }
+.how-steps li { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 0 0 56px 68px; counter-increment: step; }
+.how-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--brass); border-radius: 50%; color: var(--brass); font: 22px/1 var(--serif); }
+.how-steps li::after { content: ""; position: absolute; left: 22px; top: 52px; bottom: 8px; width: 1px; background: var(--glow); }
+.how-steps li:last-child { padding-bottom: 0; }
+.how-steps li:last-child::after { display: none; }
+.how h3 { font-size: clamp(26px, 2.8vw, 34px); line-height: 1.3; }
+.how figure { margin: 0; overflow: hidden; border: 1px solid var(--glow); border-radius: 14px; background: #141519; }
+.how figcaption { padding: 10px 18px; border-bottom: 1px solid var(--glow); color: var(--mist); font-size: 15px; }
+.how pre { margin: 0; padding: 18px; white-space: pre-wrap; overflow-wrap: anywhere; font: 15px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.how table { width: 100%; border-collapse: collapse; text-align: left; }
+.how caption { padding-bottom: 8px; color: var(--mist); font-size: 15px; text-align: left; }
+.how th, .how td { padding: 10px 12px 10px 0; border-top: 1px solid var(--glow); vertical-align: top; }
+.how .id { white-space: nowrap; }
+.how th { color: var(--brass); font-weight: 600; }
+.limits { max-width: 820px; color: var(--mist); }
+.limits strong { color: var(--pale); }
+.how-steps li.wait { opacity: 0; }
+.how-steps li.go { animation: rise .7s ease-out both; }
+
+/* The home in 3D */
+.stage3d { width: 100%; max-width: 1000px; height: min(clamp(300px, 70vh, 600px), 115vw); overflow: hidden; border-radius: 18px; background: radial-gradient(ellipse at 50% 40%, #2b3238, #14191c 75%); }
+.stage3d img { width: 100%; height: 100%; object-fit: contain; }
+.stage3d canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.model [hidden] { display: none; }
+#model { scroll-margin-top: 12px; }
+
+/* Chapters, journey and tools on the home design page */
+.chapters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; padding: 0 16px; }
+.chapters a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid #989ca3; border-radius: 999px; text-decoration: none; }
+.chapters a:hover { border-color: var(--brass); }
+.how.journey { background: var(--dark-soft); }
+.journey .how-steps li::after { background: var(--brass); opacity: .35; }
+.how figure img { display: block; width: 100%; height: auto; }
+.how figure figcaption:last-child { border-top: 1px solid var(--glow); border-bottom: 0; }
+.kit { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 36px; padding: clamp(56px, 8vw, 104px) 24px; background: var(--stone); }
+.kit h2 { font-size: clamp(34px, 4vw, 52px); text-align: center; }
+.kit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 16px; width: 100%; max-width: 1100px; }
+.kit-card { padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--pale); }
+.kit-card h3 { margin-bottom: 14px; font-size: 26px; color: var(--brass-dark); }
+.kit-card li { padding: 8px 0; border-top: 1px solid var(--line); }
+#app, #journey, #code, #tools { scroll-margin-top: 12px; }
+
+/* Pictures of the home design tool */
+.panel.shot { padding: 0; background: #14191c; }
+.panel.shot img { width: 100%; height: auto; max-width: 620px; }
+.views { width: 100%; max-width: 900px; }
+.views figure { margin: 0 0 24px; }
+.views figure[hidden] { display: none; }
+.views img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.views figcaption { padding-top: 10px; color: var(--mist); font-size: 16px; }
+.gallery .choice-row[hidden] { display: none; }
+
+/* The thing to try in each project */
+.try[hidden], .last-run[hidden] { display: none; }
 .try { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: clamp(40px, 5vw, 72px) var(--side); background: radial-gradient(ellipse 80% 70% at 50% 100%, var(--glow), var(--dark)); color: var(--pale); text-align: center; }
-.try h4 { margin: 0; font: 400 clamp(30px, 3.4vw, 44px)/1.15 var(--serif); }
+.try h2 { margin: 0; font: 400 clamp(30px, 3.4vw, 44px)/1.15 var(--serif); }
 .hint { max-width: 60ch; color: var(--mist); }
 .try button { min-height: 50px; padding: 10px 24px; border: 1px solid #989ca3; border-radius: 999px; font: 600 17px/1.4 var(--sans); background: transparent; color: var(--pale); cursor: pointer; }
 .try button:hover { border-color: var(--brass); }

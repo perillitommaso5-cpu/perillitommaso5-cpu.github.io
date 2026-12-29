@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Smart home design – Tommaso Perilli</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="From a floor plan to a furnished 3D home, in the browser.">
+  <meta name="theme-color" content="#1c1e22">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Smart home design – Tommaso Perilli">
+  <meta property="og:description" content="From a floor plan to a furnished 3D home, in the browser.">
+  <meta property="og:url" content="https://perillitommaso5-cpu.github.io/home-design.html">
+  <meta property="og:image" content="https://perillitommaso5-cpu.github.io/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://perillitommaso5-cpu.github.io/home-design.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"./3d/three.module.min.js"}}</script>
+  <script src="projects.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="page-head">
+    <nav class="menu" aria-label="Main">
+      <a href="index.html">← Home</a>
+        <a href="chatbot.html">Chatbot</a>
+        <a href="fairness.html">Fairness</a>
+        <a href="robustness.html">Robustness</a>
+        <a href="technical-file.html">AI Act file</a>
+        <a href="home-design.html" aria-current="page">Home design</a>
+    </nav>
+    <h1>Smart home design</h1>
+    <p>From a floor plan to a furnished 3D home, in the browser.</p>
+    <nav class="chapters" aria-label="On this page"><a href="#model">The home in 3D</a><a href="#journey">From idea to project</a><a href="#code">How it works</a><a href="#tools">Tools and skills</a></nav>
+  </header>
+
+  <main id="main">
+    <div class="project">
+      <div class="panel shot">
+        <img src="images/home-house.webp" width="992" height="902" alt="The same flat in 3D, seen from one corner">
+      </div>
+      <div class="story">
+          <dl>
+            <div><dt>Why</dt><dd>I wanted to grow, so I took an idea of mine and turned it into a working project.</dd></div>
+            <div><dt>Problem</dt><dd>Before you buy furniture, it is hard to imagine if it fits and how the room will look.</dd></div>
+            <div><dt>Approach</dt><dd>Start from the real floor plan and measures, then propose furniture that leaves doors and passages free.</dd></div>
+            <div><dt>Execution</dt><dd>A web tool that runs in the browser, with its own code to read plans, arrange furniture and draw the home in 3D.</dd></div>
+            <div class="result"><dt>Result</dt><dd>A working prototype, in Italian: from the plan to a furnished home and a document to print.</dd></div>
+            <div><dt>Tools</dt><dd>JavaScript, three.js, Web Worker. Built with Claude, an AI assistant.</dd></div>
+          </dl>
+        </div>
+      <div class="try model" id="model" data-model>
+          <h2>Walk around it in 3D</h2>
+          <p class="hint">This is the example home, exported from the tool.</p>
+          <div class="stage3d"><img src="images/home-house.webp" width="992" height="902" alt="The example home, before the 3D model is opened"></div>
+          <button type="button" data-open hidden>Open the 3D home</button>
+          <div class="choice-row model-controls" hidden>
+            <button type="button" data-move="left">Turn left</button>
+            <button type="button" data-move="right">Turn right</button>
+            <button type="button" data-move="closer">Zoom in</button>
+            <button type="button" data-move="farther">Zoom out</button>
+            <button type="button" data-move="top">Top view</button>
+            <button type="button" data-move="corner">Corner view</button>
+          </div>
+          <p class="hint" role="status"></p>
+        </div>
+      <div class="try gallery" id="app" data-gallery>
+          <h2>Inside the tool</h2>
+          <div class="choice-row" hidden>
+            <button type="button" data-show="scan">Floor plan</button>
+            <button type="button" data-show="plan">From above</button>
+            <button type="button" data-show="house">The whole home</button>
+            <button type="button" data-show="room">One room</button>
+            <button type="button" data-show="layouts">Layouts</button>
+            <button type="button" data-show="day">Inside, by day</button>
+            <button type="button" data-show="night">Inside, at night</button>
+          </div>
+          <div class="views">
+          <figure data-view="scan"><img src="images/home-scan.webp" width="1200" height="750" alt="The floor plan of a flat with eight rooms and their areas" loading="lazy"><figcaption>The plan, read by the tool</figcaption></figure>
+          <figure data-view="plan"><img src="images/home-plan.webp" width="992" height="902" alt="A furnished flat seen from above" loading="lazy"><figcaption>From above</figcaption></figure>
+          <figure data-view="house"><img src="images/home-house.webp" width="992" height="902" alt="The same flat in 3D, seen from one corner" loading="lazy"><figcaption>The whole home</figcaption></figure>
+          <figure data-view="room"><img src="images/home-room.webp" width="992" height="902" alt="The living room in 3D, with a sofa, an armchair and a bookcase" loading="lazy"><figcaption>One room</figcaption></figure>
+          <figure data-view="layouts"><img src="images/home-layouts.webp" width="1200" height="681" alt="A living room next to a list of furniture layouts" loading="lazy"><figcaption>Layouts to choose from</figcaption></figure>
+          <figure data-view="day"><img src="images/home-day.webp" width="1200" height="750" alt="Standing inside the living room in daylight" loading="lazy"><figcaption>Inside, by day</figcaption></figure>
+          <figure data-view="night"><img src="images/home-night.webp" width="1200" height="750" alt="Standing inside the living room with the lamps on at night" loading="lazy"><figcaption>Inside, at night</figcaption></figure>
+          </div>
+        </div>
+      <section class="how journey" id="journey" aria-labelledby="journey-title">
+        <h2 id="journey-title">From idea to project</h2>
+        <ol class="how-steps">
+          <li>
+            <h3>The idea</h3>
+            <p>Start from the real measures of a home, and see the furniture in it before buying anything.</p>
+            
+          </li>
+          <li>
+            <h3>A first working version</h3>
+            <p>Load a floor plan, get the rooms, and walk through the home in 3D. Then styles, colours, layouts and measures.</p>
+            
+          </li>
+          <li>
+            <h3>Make it look real</h3>
+            <p>Materials from real textures, soft light and shadows, and a photorealistic picture where light bounces on surfaces.</p>
+            <figure><img src="images/home-real.webp" width="900" height="1148" alt="The same living room before and after the work on materials and light" loading="lazy"><figcaption>Before (top) and after (bottom). Labels in Italian.</figcaption></figure>
+          </li>
+          <li>
+            <h3>Documents to take away</h3>
+            <p>A PDF dossier, scale drawings, and DXF and IFC files for design software.</p>
+            <figure><img src="images/home-drawing.webp" width="1200" height="792" alt="A scale drawing of the flat with all its measures" loading="lazy"><figcaption>A technical drawing made by the tool</figcaption></figure>
+          </li>
+          <li>
+            <h3>Guides for the people who use it</h3>
+            <p>A guide of 66 pages and 17 short guides. Scripts take the screenshots from the real app with Playwright and build the PDF files.</p>
+            
+          </li>
+          <li>
+            <h3>Check it</h3>
+            <p>I checked the app for security problems on a local copy, with a simulated database, and wrote down how to fix them.</p>
+            
+          </li>
+        </ol>
+      </section>
+      <section class="how" id="code" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol class="how-steps">
+          <li>
+            <h3>Read the floor plan</h3>
+            <p>You can load a PDF, a photo, a scan or a CAD file. The tool finds the walls, doors, windows and rooms. The drawing is read on your device and is not sent anywhere.</p>
+            <figure><figcaption>scan.js (comments in Italian)</figcaption><pre><code>// Legge una planimetria disegnata: trova i muri, chiude porte e finestre, ricava le stanze e la scala.
+// Puro calcolo sui punti dell'immagine: gira in un lavoratore separato e non manda nulla fuori dal browser.</code></pre></figure>
+          </li>
+          <li>
+            <h3>Turn rooms into geometry</h3>
+            <p>Each room is a polygon of points in metres. From these points the tool calculates areas, walls and free space.</p>
+            <figure><figcaption>geom.js</figcaption><pre><code>export const area = p =&gt; { let s = 0; for (let i = 0; i &lt; p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; s += a[0] * b[1] - b[0] * a[1]; } return s / 2; };
+
+export function inside(p, x, z) { let r = false; for (let i = 0, j = p.length - 1; i &lt; p.length; j = i++) { const [xi, zi] = p[i], [xj, zj] = p[j]; if ((zi &gt; z) !== (zj &gt; z) &amp;&amp; x &lt; (xj - xi) * (z - zi) / (zj - zi) + xi) r = !r; } return r; }</code></pre></figure>
+          </li>
+          <li>
+            <h3>Check that you can walk</h3>
+            <p>Before it proposes a layout, the tool starts from the door and spreads over the free floor. Each piece of furniture must be reachable, with about 60 cm to pass.</p>
+            <figure><figcaption>layout.js</figcaption><pre><code>const push = (i, j) =&gt; { if (i &gt;= 0 &amp;&amp; j &gt;= 0 &amp;&amp; i &lt; nx &amp;&amp; j &lt; nz &amp;&amp; !g[j * nx + i]) { g[j * nx + i] = 2; q.push(i, j); } };
+for (let h = 0; h &lt; q.length; h += 2) { const i = q[h], j = q[h + 1]; push(i + 1, j); push(i - 1, j); push(i, j + 1); push(i, j - 1); }</code></pre></figure>
+          </li>
+          <li>
+            <h3>Show it and take it with you</h3>
+            <p>The home appears in 3D, drawn with three.js, in 44 styles. You can export a PDF with views, scale plans and measures, or a DXF file for CAD.</p>
+            
+          </li>
+        </ol>
+        <p class="limits"><strong>Limits.</strong> The floor plan must be checked, because recognition can be wrong. The furniture is example models, not products for sale. The measures and drawings are a guide, not a building project.</p>
+      </section>
+      <section class="kit" id="tools" aria-labelledby="tools-title">
+        <h2 id="tools-title">Tools and skills</h2>
+        <div class="kit-grid">
+          <div class="kit-card"><h3>AI</h3><ul><li>Claude, as my assistant to build the project</li></ul></div>
+          <div class="kit-card"><h3>Code</h3><ul><li>JavaScript, HTML and CSS</li><li>Web Worker</li><li>Node.js and Python scripts</li></ul></div>
+          <div class="kit-card"><h3>3D and images</h3><ul><li>three.js</li><li>Path tracing on the graphics card</li><li>Blender (cloth simulation for cushions)</li><li>Poly Haven textures and models</li></ul></div>
+          <div class="kit-card"><h3>Documents</h3><ul><li>jsPDF</li><li>DXF and IFC export</li><li>Playwright for screenshots and PDF guides</li></ul></div>
+          <div class="kit-card"><h3>Skills I practised</h3><ul><li>Turning an idea into a working project</li><li>Geometry and layout algorithms</li><li>3D in the browser</li><li>Interface and visual design</li><li>Security review</li><li>Technical writing</li><li>Working with an AI assistant</li></ul></div>
+        </div>
+      </section>
+    </div>
+    <p class="next"><a class="more" href="chatbot.html">Next project: Chatbot</a> <a class="more" href="index.html#contact">Contact me</a></p>
+  </main>
+
+  <footer>
+    <p>I built this site with the help of AI. <a href="https://github.com/perillitommaso5-cpu/perillitommaso5-cpu.github.io">Read how on GitHub.</a></p>
+  </footer>
+</body>
+</html>
