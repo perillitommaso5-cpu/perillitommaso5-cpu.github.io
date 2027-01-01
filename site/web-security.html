@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Web security tests – Tommaso Perilli</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Security tests with Playwright on a practice shop with known flaws.">
+  <meta name="theme-color" content="#1c1e22">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Web security tests – Tommaso Perilli">
+  <meta property="og:description" content="Security tests with Playwright on a practice shop with known flaws.">
+  <meta property="og:url" content="https://perillitommaso5-cpu.github.io/web-security.html">
+  <meta property="og:image" content="https://perillitommaso5-cpu.github.io/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://perillitommaso5-cpu.github.io/web-security.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="websec.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="page-head">
+    <nav class="menu" aria-label="Main">
+      <a href="index.html">← Home</a>
+        <a href="chatbot.html">Chatbot</a>
+        <a href="fairness.html">Fairness</a>
+        <a href="robustness.html">Robustness</a>
+        <a href="technical-file.html">AI Act file</a>
+        <a href="web-security.html" aria-current="page">Web security</a>
+        <a href="home-design.html">Home design</a>
+    </nav>
+    <h1>Web security tests</h1>
+    <p>A practice shop with known flaws, and tests that say what a safe shop would do.</p>
+  </header>
+
+  <main id="main">
+    <section class="secure" aria-labelledby="case-title">
+      <h2 id="case-title">Anna opens Bruno’s basket</h2>
+      <p class="intro-line">Two customers of the shop, both made up. Anna is logged in and asks for the basket of Bruno.</p>
+      <div class="baskets">
+        <div class="basket"><h3>Anna</h3><p>Logged in with her own account.</p><button type="button" class="send">Ask for Bruno’s basket</button></div>
+        <div class="basket"><h3>Bruno</h3><p>His basket holds an apple juice.</p></div>
+      </div>
+      <div class="answers" aria-live="polite">
+        <div class="outcome after"><h3>What should happen</h3><p class="code-number" translate="no">401</p><p>The shop refuses: the basket is not hers.</p></div>
+        <div class="outcome before"><h3>What happens in this shop</h3><p class="code-number" translate="no">200</p><p>The shop opens Bruno’s basket for Anna. The test records the known flaw.</p></div>
+      </div>
+
+      <div class="rounds">
+        <h3>20 security tests and 4 controls</h3>
+        <p class="rule">Each square is one test: red for a known flaw, green for a protection that holds, grey for a control. Tap one to see what it checks and what happens.</p>
+        <p class="rule">The OWASP category on each test is my choice of the closest one. The 20 tests touch 7 of the 10.</p>
+        <div class="board">
+          <div class="groups">
+          <div class="round"><p><strong>Access to data</strong></p><div class="grid"><button type="button" class="hit no" translate="no" data-attack="A1" aria-pressed="false">A1</button><button type="button" class="hit no" translate="no" data-attack="A2" aria-pressed="false">A2</button><button type="button" class="hit no" translate="no" data-attack="A3" aria-pressed="false">A3</button><button type="button" class="hit no" translate="no" data-attack="A4" aria-pressed="false">A4</button></div></div>
+          <div class="round"><p><strong>Login and session</strong></p><div class="grid"><button type="button" class="hit no" translate="no" data-attack="B1" aria-pressed="false">B1</button><button type="button" class="hit no" translate="no" data-attack="B2" aria-pressed="false">B2</button><button type="button" class="hit no" translate="no" data-attack="B3" aria-pressed="false">B3</button><button type="button" class="hit ok" translate="no" data-attack="B4" aria-pressed="false">B4</button></div></div>
+          <div class="round"><p><strong>Data in fields</strong></p><div class="grid"><button type="button" class="hit no" translate="no" data-attack="C1" aria-pressed="false">C1</button><button type="button" class="hit no" translate="no" data-attack="C2" aria-pressed="false">C2</button><button type="button" class="hit no" translate="no" data-attack="C3" aria-pressed="false">C3</button><button type="button" class="hit no" translate="no" data-attack="C4" aria-pressed="false">C4</button></div></div>
+          <div class="round"><p><strong>Too much data</strong></p><div class="grid"><button type="button" class="hit no" translate="no" data-attack="D1" aria-pressed="false">D1</button><button type="button" class="hit no" translate="no" data-attack="D2" aria-pressed="false">D2</button><button type="button" class="hit no" translate="no" data-attack="D3" aria-pressed="false">D3</button><button type="button" class="hit no" translate="no" data-attack="D4" aria-pressed="false">D4</button></div></div>
+          <div class="round"><p><strong>Security headers</strong></p><div class="grid"><button type="button" class="hit no" translate="no" data-attack="E1" aria-pressed="false">E1</button><button type="button" class="hit no" translate="no" data-attack="E2" aria-pressed="false">E2</button><button type="button" class="hit ok" translate="no" data-attack="E3" aria-pressed="false">E3</button><button type="button" class="hit ok" translate="no" data-attack="E4" aria-pressed="false">E4</button></div></div>
+          <div class="round"><p><strong>Controls</strong></p><div class="grid"><button type="button" class="hit ctl" translate="no" data-attack="K1" aria-pressed="false">K1</button><button type="button" class="hit ctl" translate="no" data-attack="K2" aria-pressed="false">K2</button><button type="button" class="hit ctl" translate="no" data-attack="K3" aria-pressed="false">K3</button><button type="button" class="hit ctl" translate="no" data-attack="K4" aria-pressed="false">K4</button></div></div>
+          </div>
+          <div class="info" aria-live="polite">
+          <div data-info="A1" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>A customer cannot open the basket of another</h4>
+            <dl><div><dt>What the test does</dt><dd>Anna, logged in, asks for Bruno’s basket.</dd></div><div><dt>A safe shop</dt><dd>Refuses, because the basket is not hers.</dd></div><div class="here"><dt>This shop</dt><dd>Opens the basket: it does not check who owns it.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A01 Broken Access Control</dd></div></dl>
+          </div>
+          <div data-info="A2" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>Looking up an order needs a login</h4>
+            <dl><div><dt>What the test does</dt><dd>A visitor asks about an order without logging in.</dd></div><div><dt>A safe shop</dt><dd>Asks the visitor to log in first.</dd></div><div class="here"><dt>This shop</dt><dd>Answers anyone, with no login.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A01 Broken Access Control</dd></div></dl>
+          </div>
+          <div data-info="A3" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>A customer cannot edit the review of another</h4>
+            <dl><div><dt>What the test does</dt><dd>Anna tries to edit a review written by someone else.</dd></div><div><dt>A safe shop</dt><dd>Changes nothing: only the author can edit.</dd></div><div class="here"><dt>This shop</dt><dd>Lets any logged-in customer edit any review.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A01 Broken Access Control</dd></div></dl>
+          </div>
+          <div data-info="A4" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>A visitor who is not logged in cannot change a product</h4>
+            <dl><div><dt>What the test does</dt><dd>A visitor without login tries to rename a product.</dd></div><div><dt>A safe shop</dt><dd>Refuses the change.</dd></div><div class="here"><dt>This shop</dt><dd>Leaves the change open to anyone.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A01 Broken Access Control</dd></div></dl>
+          </div>
+          <div data-info="B1" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>Changing the password needs the current one</h4>
+            <dl><div><dt>What the test does</dt><dd>A new password is set without giving the current one.</dd></div><div><dt>A safe shop</dt><dd>Asks for the current password.</dd></div><div class="here"><dt>This shop</dt><dd>Changes the password without asking for it.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A07 Authentication Failures</dd></div></dl>
+          </div>
+          <div data-info="B2" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>The old session stops working after a password change</h4>
+            <dl><div><dt>What the test does</dt><dd>After a password change, the old session is used again.</dd></div><div><dt>A safe shop</dt><dd>Refuses the old session.</dd></div><div class="here"><dt>This shop</dt><dd>Still accepts the old session.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A07 Authentication Failures</dd></div></dl>
+          </div>
+          <div data-info="B3" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>Many wrong logins get slowed down or blocked</h4>
+            <dl><div><dt>What the test does</dt><dd>Twelve wrong passwords are tried in a row.</dd></div><div><dt>A safe shop</dt><dd>Slows down or blocks the attempts.</dd></div><div class="here"><dt>This shop</dt><dd>Puts no limit on the attempts.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A07 Authentication Failures</dd></div></dl>
+          </div>
+          <div data-info="B4" class="ok">
+            <p class="badge">Protection holds</p>
+            <h4>A token with a broken signature is refused</h4>
+            <dl><div><dt>What the test does</dt><dd>The login token is changed by hand and sent again.</dd></div><div><dt>A safe shop</dt><dd>Refuses the token.</dd></div><div class="here"><dt>This shop</dt><dd>Refuses it: the protection holds.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A07 Authentication Failures</dd></div></dl>
+          </div>
+          <div data-info="C1" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>A database command in the email field does not log you in</h4>
+            <dl><div><dt>What the test does</dt><dd>A database command is typed in the email field.</dd></div><div><dt>A safe shop</dt><dd>Treats it as a wrong login.</dd></div><div class="here"><dt>This shop</dt><dd>Puts the text straight into the database query.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A05 Injection</dd></div></dl>
+          </div>
+          <div data-info="C2" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>Code typed in search is shown as text, not run</h4>
+            <dl><div><dt>What the test does</dt><dd>Code is typed in the search box.</dd></div><div><dt>A safe shop</dt><dd>Shows it as plain text.</dd></div><div class="here"><dt>This shop</dt><dd>Puts the text into the page as HTML.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A05 Injection</dd></div></dl>
+          </div>
+          <div data-info="C3" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>A new user cannot make themselves an admin</h4>
+            <dl><div><dt>What the test does</dt><dd>A new user asks to be registered as admin.</dd></div><div><dt>A safe shop</dt><dd>Creates a normal customer.</dd></div><div class="here"><dt>This shop</dt><dd>Lets the new user choose the admin role.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A06 Insecure Design</dd></div></dl>
+          </div>
+          <div data-info="C4" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>A negative quantity in the basket is refused</h4>
+            <dl><div><dt>What the test does</dt><dd>A negative quantity is put in the basket.</dd></div><div><dt>A safe shop</dt><dd>Refuses the quantity.</dd></div><div class="here"><dt>This shop</dt><dd>Accepts it.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A06 Insecure Design</dd></div></dl>
+          </div>
+          <div data-info="D1" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>The login token holds nothing about the password</h4>
+            <dl><div><dt>What the test does</dt><dd>The test reads what is inside the login token.</dd></div><div><dt>A safe shop</dt><dd>Keeps nothing about the password there.</dd></div><div class="here"><dt>This shop</dt><dd>Puts the password hash and more in the token.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A04 Cryptographic Failures</dd></div></dl>
+          </div>
+          <div data-info="D2" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>A customer cannot read the list of all users</h4>
+            <dl><div><dt>What the test does</dt><dd>A normal customer asks for the list of users.</dd></div><div><dt>A safe shop</dt><dd>Shows the list to admins only.</dd></div><div class="here"><dt>This shop</dt><dd>Gives the whole list to a normal customer.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A01 Broken Access Control</dd></div></dl>
+          </div>
+          <div data-info="D3" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>The internal file folder is not shown to a visitor</h4>
+            <dl><div><dt>What the test does</dt><dd>A visitor opens the folder of internal files.</dd></div><div><dt>A safe shop</dt><dd>Does not show it.</dd></div><div class="here"><dt>This shop</dt><dd>Lists the folder to anyone.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A02 Security Misconfiguration</dd></div></dl>
+          </div>
+          <div data-info="D4" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>A bad request gives a plain error, with no technical details</h4>
+            <dl><div><dt>What the test does</dt><dd>A badly made request is sent on purpose.</dd></div><div><dt>A safe shop</dt><dd>Answers with a plain error.</dd></div><div class="here"><dt>This shop</dt><dd>Shows the internal message and technical details.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A10 Mishandling of Exceptional Conditions</dd></div></dl>
+          </div>
+          <div data-info="E1" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>The pages send a Content-Security-Policy header</h4>
+            <dl><div><dt>What the test does</dt><dd>The test reads the headers of the home page.</dd></div><div><dt>A safe shop</dt><dd>Sends a Content-Security-Policy header.</dd></div><div class="here"><dt>This shop</dt><dd>Does not send it.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A02 Security Misconfiguration</dd></div></dl>
+          </div>
+          <div data-info="E2" class="no">
+            <p class="badge">Known flaw</p>
+            <h4>Cross-domain access is not open to everyone</h4>
+            <dl><div><dt>What the test does</dt><dd>The test reads which other sites may read the answers.</dd></div><div><dt>A safe shop</dt><dd>Names only the sites it trusts.</dd></div><div class="here"><dt>This shop</dt><dd>Opens access to every site.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A02 Security Misconfiguration</dd></div></dl>
+          </div>
+          <div data-info="E3" class="ok">
+            <p class="badge">Protection holds</p>
+            <h4>The browser is told not to guess the file type</h4>
+            <dl><div><dt>What the test does</dt><dd>The test looks for the no-sniff header.</dd></div><div><dt>A safe shop</dt><dd>Tells the browser not to guess the file type.</dd></div><div class="here"><dt>This shop</dt><dd>Sends the header: the protection holds.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A02 Security Misconfiguration</dd></div></dl>
+          </div>
+          <div data-info="E4" class="ok">
+            <p class="badge">Protection holds</p>
+            <h4>The pages cannot be framed by another site</h4>
+            <dl><div><dt>What the test does</dt><dd>The test looks for the header against framing.</dd></div><div><dt>A safe shop</dt><dd>Stops other sites from framing its pages.</dd></div><div class="here"><dt>This shop</dt><dd>Sends the header: the protection holds.</dd></div><div><dt translate="no">OWASP Top 10:2025</dt><dd translate="no" lang="en">A02 Security Misconfiguration</dd></div></dl>
+          </div>
+          <div data-info="K1" class="ctl">
+            <p class="badge">Control</p>
+            <h4>A customer sees their own basket</h4>
+            <dl><div><dt>What the test does</dt><dd>Anna adds a product and opens her own basket.</dd></div><div><dt>A safe shop</dt><dd>Shows her basket with that product.</dd></div><div class="here"><dt>This shop</dt><dd>Does it: the shop works.</dd></div></dl>
+          </div>
+          <div data-info="K2" class="ctl">
+            <p class="badge">Control</p>
+            <h4>The right password works, the wrong one does not</h4>
+            <dl><div><dt>What the test does</dt><dd>Anna logs in with the right password, then with a wrong one.</dd></div><div><dt>A safe shop</dt><dd>Accepts the first and refuses the second.</dd></div><div class="here"><dt>This shop</dt><dd>Does it: the shop works.</dd></div></dl>
+          </div>
+          <div data-info="K3" class="ctl">
+            <p class="badge">Control</p>
+            <h4>A normal search finds products</h4>
+            <dl><div><dt>What the test does</dt><dd>A customer searches for juice.</dd></div><div><dt>A safe shop</dt><dd>Finds the products.</dd></div><div class="here"><dt>This shop</dt><dd>Does it: the shop works.</dd></div></dl>
+          </div>
+          <div data-info="K4" class="ctl">
+            <p class="badge">Control</p>
+            <h4>A customer cannot add a product to the basket of another</h4>
+            <dl><div><dt>What the test does</dt><dd>Anna tries to add a product to Bruno’s basket.</dd></div><div><dt>A safe shop</dt><dd>Refuses and leaves his basket empty.</dd></div><div class="here"><dt>This shop</dt><dd>Does it: the shop works.</dd></div></dl>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="project">
+      <div class="panel">
+          <svg viewBox="0 90 480 270" aria-hidden="true"><rect x="44" y="120" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="84" y="120" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="124" y="120" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="164" y="120" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="204" y="120" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="244" y="120" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="284" y="120" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="324" y="120" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="364" y="120" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="404" y="120" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="44" y="160" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="84" y="160" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="124" y="160" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="164" y="160" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="204" y="160" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="244" y="160" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="284" y="160" width="32" height="32" rx="6" fill="#ff8a80"/><rect x="324" y="160" width="32" height="32" rx="6" fill="#7fd19b"/><rect x="364" y="160" width="32" height="32" rx="6" fill="#7fd19b"/><rect x="404" y="160" width="32" height="32" rx="6" fill="#7fd19b"/><text class="big" x="240" y="285" font-size="54">17 of 20</text></svg>
+          <p>17 tests meet a known flaw, 3 a protection that holds</p>
+        </div>
+      <div class="story">
+          <dl>
+            <div><dt>Problem</dt><dd>A shop can work well for an honest customer and still let one customer see or change the data of another.</dd></div>
+            <div><dt>Approach</dt><dd>I used OWASP Juice Shop 20.5.0, a shop with flaws made on purpose for learning, on a local copy. Each test describes what a safe shop would do.</dd></div>
+            <div><dt>Execution</dt><dd>Playwright runs the tests on every push in GitHub Actions, followed by a ZAP scan.</dd></div>
+            <div class="result"><dt>Result</dt><dd>Of 20 security tests, 17 meet a known flaw of the shop and 3 a protection that holds. 4 controls check that the shop really works.</dd></div>
+            <div><dt>Tools</dt><dd>Playwright, TypeScript, OWASP ZAP, GitHub Actions. Code developed with AI assistance.</dd></div>
+          </dl>
+          <a class="more" href="https://github.com/perillitommaso5-cpu/web-security-tests">View the web security tests on GitHub</a>
+        </div>
+      <section class="how" aria-labelledby="how-title">
+        <h2 id="how-title">How I did it</h2>
+        <ol class="how-steps">
+          <li>
+            <h3>Test only your own copy</h3>
+            <p>The tests stop if the address of the shop is not on this computer.</p>
+            <figure><figcaption>local-only.ts</figcaption><pre><code>if (!LOCAL.has(hostname)) {
+  throw new Error(`These tests run only against your own local copy, not against "${hostname}".`)
+}</code></pre></figure>
+          </li>
+          <li>
+            <h3>Describe the safe behaviour</h3>
+            <p>A known flaw is marked as an expected failure. The test is green while the flaw is there, and turns red the day it is fixed.</p>
+            <figure><figcaption>access.spec.ts</figcaption><pre><code>test.fail() // Known issue: no ownership check on a basket.
+const response = await shop.openBasket(anna, bruno.basketId)
+expect(response.status(), 'opening another basket is refused').toBe(401)</code></pre></figure>
+          </li>
+          <li>
+            <h3>Check that the shop works</h3>
+            <p>Without controls, a broken shop would look safe. Four tests check the normal things a customer does.</p>
+            <figure><figcaption>controls.spec.ts</figcaption><pre><code>test('K2 the right password works, the wrong one does not', async ({ shop, anna }) =&gt; {
+  expect((await shop.login(anna.email, anna.password)).status()).toBe(200)
+  expect((await shop.login(anna.email, 'not-the-password')).status()).toBe(401)
+})</code></pre></figure>
+          </li>
+          <li>
+            <h3>Add a ZAP scan, and know its limits</h3>
+            <p>This ZAP baseline scan is passive and runs without logging in, so it could not find the flaws of access and login. It does report the two header flaws, E1 and E2.</p>
+            <figure><figcaption>security.yml</figcaption><pre><code>- name: ZAP baseline scan
+  uses: zaproxy/action-baseline@v0.15.0
+  with:
+    target: http://localhost:3000</code></pre></figure>
+          </li>
+        </ol>
+        <p class="limits"><strong>Limits.</strong> Juice Shop has these flaws on purpose: they are known, I did not discover them. One app and one version were tested. This is security testing, not a penetration test.</p>
+      </section>
+    </div>
+    <p class="next"><a class="more" href="home-design.html">Next project: Home design</a> <a class="more" href="index.html#contact">Contact me</a></p>
+  </main>
+
+  <footer>
+    <p>I built this site with the help of AI. <a href="https://github.com/perillitommaso5-cpu/perillitommaso5-cpu.github.io">Read how on GitHub.</a></p>
+  </footer>
+  <script src="i18n.js"></script>
+</body>
+</html>

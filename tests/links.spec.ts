@@ -6,6 +6,7 @@ const projects = [
   { heading: 'Is a loan model fair?', page: 'fairness.html', name: 'Fairness', url: `${github}/ai-fairness-audit-adult` },
   { heading: 'Does the model work with imperfect data?', page: 'robustness.html', name: 'Robustness', url: `${github}/ai-robustness-test-adult` },
   { heading: 'A technical file for the EU AI Act', page: 'technical-file.html', name: 'AI Act file', url: `${github}/ai-technical-file-credit-model` },
+  { heading: 'Web security tests', page: 'web-security.html', name: 'Web security', url: `${github}/web-security-tests` },
 ];
 
 test.beforeEach(async ({ page }) => {
