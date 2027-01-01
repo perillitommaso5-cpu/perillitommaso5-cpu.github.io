@@ -84,7 +84,7 @@ test('the GitHub pages exist', { tag: '@online' }, async ({ page, request }) => 
     const found = await page.locator('a[href^="https://github.com/"]').evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
     found.forEach((url) => urls.add(url));
   }
-  expect(urls.size).toBe(7);
+  expect(urls.size).toBe(9);
   for (const url of urls) {
     const response = await request.get(url);
     expect.soft(response.status(), url).toBe(200);
