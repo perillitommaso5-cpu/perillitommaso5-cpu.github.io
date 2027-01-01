@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>A live interpreter with my voice – Tommaso Perilli</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I speak Italian in a call, and people hear English in a copy of my voice, about 3 seconds later.">
+  <meta name="theme-color" content="#1c1e22">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A live interpreter with my voice – Tommaso Perilli">
+  <meta property="og:description" content="I speak Italian in a call, and people hear English in a copy of my voice, about 3 seconds later.">
+  <meta property="og:url" content="https://perillitommaso5-cpu.github.io/live-interpreter.html">
+  <meta property="og:image" content="https://perillitommaso5-cpu.github.io/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://perillitommaso5-cpu.github.io/live-interpreter.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="projects.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="page-head">
+    <nav class="menu" aria-label="Main">
+      <a href="index.html">← Home</a>
+        <a href="chatbot.html">Chatbot</a>
+        <a href="fairness.html">Fairness</a>
+        <a href="robustness.html">Robustness</a>
+        <a href="technical-file.html">AI Act file</a>
+        <a href="web-security.html">Web security</a>
+        <a href="home-design.html">Home design</a>
+        <a href="live-interpreter.html" aria-current="page">Interpreter</a>
+    </nav>
+    <h1>A live interpreter with my voice</h1>
+    <p>I speak Italian in a call, and people hear English in a copy of my voice, about 3 seconds later.</p>
+  </header>
+
+  <main id="main">
+    <div class="project">
+      <div class="panel">
+          <svg viewBox="0 90 480 270" aria-hidden="true">
+            <text class="small" x="52" y="126">Italian</text>
+            <g fill="#cfd1d4"><rect x="24.0" y="140" width="8.8" height="34" rx="4"/><rect x="36.8" y="140" width="6.7" height="34" rx="4"/><rect x="90.3" y="140" width="32.4" height="34" rx="4"/><rect x="133.1" y="140" width="51.6" height="34" rx="4"/><rect x="188.7" y="140" width="32.4" height="34" rx="4"/><rect x="259.2" y="140" width="21.7" height="34" rx="4"/><rect x="284.9" y="140" width="32.4" height="34" rx="4"/><rect x="323.4" y="140" width="23.8" height="34" rx="4"/></g>
+            <g class="accent"><rect x="60.4" y="200" width="16.2" height="34" rx="4"/><rect x="83.9" y="200" width="22.1" height="34" rx="4"/><rect x="148.0" y="200" width="25.0" height="34" rx="4"/><rect x="212.2" y="200" width="50.1" height="34" rx="4"/><rect x="265.3" y="200" width="51.6" height="34" rx="4"/><rect x="323.4" y="200" width="45.7" height="34" rx="4"/><rect x="372.1" y="200" width="44.2" height="34" rx="4"/><rect x="419.3" y="200" width="41.2" height="34" rx="4"/></g>
+            <text class="small" x="424" y="262">English</text>
+            <text class="big" x="240" y="334" font-size="60">2.9 s</text>
+          </svg>
+          <p>From my Italian to the English voice, on average</p>
+        </div>
+      <div class="story">
+          <dl>
+            <div><dt>Why</dt><dd>I wanted to speak Italian in a call and be heard in English, with a voice that still sounds like me.</dd></div>
+            <div><dt>Problem</dt><dd>Cicada, an open source app for live translation, had no Italian. Without a paid key, its voice was robotic.</dd></div>
+            <div><dt>Approach</dt><dd>Change Cicada instead of starting from zero, use only free models that run on my Mac, and measure every version.</dd></div>
+            <div><dt>Execution</dt><dd>The app listens, translates small groups of words while I speak, and sends the English voice to the call as a microphone.</dd></div>
+            <div class="result"><dt>Result</dt><dd>A working prototype. In my last measured test the voice followed me by 2.9 seconds on average.</dd></div>
+            <div><dt>Tools</dt><dd>Swift, Python, Qwen3-TTS, TranslateGemma, MLX. Built with Claude, an AI assistant.</dd></div>
+          </dl>
+          <a class="more" href="https://github.com/wquguru/cicada">See the original Cicada on GitHub</a>
+        </div>
+      <section class="kit" id="start" aria-labelledby="start-title">
+        <h2 id="start-title">Where I started</h2>
+        <div class="kit-grid">
+          <div class="kit-card"><h3>What Cicada already did</h3><ul><li>Subtitles and notes for any call</li><li>A translated voice, sent to the call as a microphone</li><li>A copy of your own voice, but only with an online service key</li></ul></div>
+          <div class="kit-card"><h3>The problems for me</h3><ul><li>I could not choose Italian</li><li>Without a key, the voice was a robotic one from the Mac</li><li>It translated only after a pause, so a long talk meant a long silence</li></ul></div>
+          <div class="kit-card"><h3>What I asked for</h3><ul><li>My voice, in English</li><li>An interpreter who speaks while I speak</li><li>Any meeting app</li><li>No cost</li></ul></div>
+        </div>
+      </section>
+      <div class="try" data-try hidden>
+          <h2>Three versions, three waits</h2>
+          <p class="hint">Choose a version to see how long people waited and what they heard.</p>
+          <div class="choice-row">
+            <button type="button" data-big="11 s" data-verdict="bad" data-text="It waited for a pause. I spoke for more than 10 seconds without one, so people heard nothing until the end.">Cut at pauses</button>
+            <button type="button" data-big="3.0 s" data-verdict="" data-text="Small groups of words, but each one translated alone. People heard: “English translation in time, real is a new feature”.">Groups of words</button>
+            <button type="button" data-big="2.9 s" data-verdict="" data-text="The translator also knows what was already said. People heard: “and to translate into English in real time, so this is a test”.">Groups with context</button>
+          </div>
+          <div class="outcome" aria-live="polite"><p class="big-number"></p><p class="detail"></p></div>
+          <p class="hint">The first time starts when I begin to speak. The other two are averages that start at the first word the app recognises, so the real wait is a little longer.</p>
+        </div>
+      <section class="how" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">How I did it</h2>
+        <ol class="how-steps">
+          <li>
+            <h3>Add Italian and my voice</h3>
+            <p><strong>Problem.</strong> There was no Italian, and a voice like mine needed a key.</p>
+            <p><strong>Change.</strong> I recorded a short text. A free model on my Mac uses it to speak English with my voice.</p>
+            <p><strong>Result.</strong> I gave it 9 out of 10 for how much it sounds like me. In a speed test the sound started after 0.4 seconds.</p>
+          </li>
+          <li>
+            <h3>Translate while I speak</h3>
+            <p><strong>Problem.</strong> I spoke for more than 10 seconds, and people would have heard nothing until the end.</p>
+            <p><strong>Change.</strong> The app sends a small group of words as soon as it is stable. It does not stop on words like “the” or “in”.</p>
+            <p><strong>Result.</strong> The voice followed me by 3.0 seconds on average, but the sentences were broken.</p>
+          </li>
+          <li>
+            <h3>Give the translator the context</h3>
+            <p><strong>Problem.</strong> Each group was translated alone, so the English had words in the wrong order.</p>
+            <p><strong>Change.</strong> A model on the Mac reads the whole Italian sentence and the English already spoken, then goes on from there.</p>
+            <p><strong>Result.</strong> Sentences that connect, with the same wait: 2.9 seconds.</p>
+          </li>
+          <li>
+            <h3>Fix what I heard in the tests</h3>
+            <p><strong>“Testing” became “find”.</strong> The word was sent when only half of it was heard. The last word waits until it is complete.</p>
+            <p><strong>Numbers were not in English.</strong> The voice received digits, such as 15. Numbers are written as English words first.</p>
+            <p><strong>It spoke while I was silent.</strong> Speech recognition made up words from near silence. No voice in the microphone, no translation.</p>
+            <p><strong>It repeated itself in a call.</strong> A phone nearby played the English voice back into the microphone. Headphones on every device in the room.</p>
+          </li>
+        </ol>
+        <p class="limits"><strong>Limits.</strong> I tested it alone, with short talks and one trial call, not yet with other people. It needs headphones and a Mac with Apple silicon. The tone of my voice in that moment is lost, and a word already spoken cannot be corrected. I copied only my own voice, and people in a call should be told that it is synthetic.</p>
+      </section>
+      <section class="how journey" id="tests" aria-labelledby="tests-title">
+        <h2 id="tests-title">How I tested it</h2>
+        <div class="how-steps">
+          <table><caption>Five kinds of test</caption><thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Time to the first sound of the voice</td><td>0.4 s, for a 6-second sentence</td></tr><tr><td>How much it sounds like me</td><td>9 out of 10, my own score</td></tr><tr><td>Talks recorded and compared with the log</td><td>The voice follows me by 2.9 s on average</td></tr><tr><td>Trial call with my phone</td><td>An echo found, solved with headphones</td></tr><tr><td>Automatic tests of the app</td><td>391 passed, 19 of them new</td></tr></tbody></table>
+        </div>
+        <p class="limits">The automatic tests check the rules, for example that no word is lost or said twice. I found the four problems above by listening.</p>
+      </section>
+      <section class="kit" id="tools" aria-labelledby="tools-title">
+        <h2 id="tools-title">What is mine and what is not</h2>
+        <div class="kit-grid">
+          <div class="kit-card"><h3>Already there</h3><ul><li>Cicada, by wquguru, with the Apache 2.0 licence</li><li>Qwen3-TTS for the voice</li><li>TranslateGemma for the translation</li><li>Speech recognition by Apple</li></ul></div>
+          <div class="kit-card"><h3>Added in this project</h3><ul><li>Italian</li><li>My voice, made on the Mac</li><li>Translation while I speak</li><li>Translation with context</li><li>Filters against noise and silence</li></ul></div>
+          <div class="kit-card"><h3>My part and the AI’s</h3><ul><li>I set the goal, tested every version and reported the problems</li><li>Claude wrote the code and the automatic tests</li></ul></div>
+        </div>
+      </section>
+    </div>
+    <p class="next"><a class="more" href="chatbot.html">Next project: Chatbot</a> <a class="more" href="index.html#contact">Contact me</a></p>
+  </main>
+
+  <footer>
+    <p>I built this site with the help of AI. <a href="https://github.com/perillitommaso5-cpu/perillitommaso5-cpu.github.io">Read how on GitHub.</a></p>
+  </footer>
+  <script src="i18n.js"></script>
+</body>
+</html>

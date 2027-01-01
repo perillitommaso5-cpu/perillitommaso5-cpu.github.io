@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['index.html', 'chatbot.html', 'fairness.html', 'robustness.html', 'technical-file.html', 'home-design.html', 'testing-approach.html', 'web-security.html'];
+const pages = ['index.html', 'chatbot.html', 'fairness.html', 'robustness.html', 'technical-file.html', 'home-design.html', 'testing-approach.html', 'web-security.html', 'live-interpreter.html'];
 const missing = (page: Page) => page.evaluate(() => [...(window as unknown as { i18nMissing: Set<string> }).i18nMissing]);
 const italian = async (page: Page, file: string) => {
   await page.goto(`${file}?lang=it`);

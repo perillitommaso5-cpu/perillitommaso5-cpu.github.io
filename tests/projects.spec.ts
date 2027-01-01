@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['chatbot.html', 'fairness.html', 'robustness.html', 'technical-file.html', 'web-security.html', 'home-design.html'];
+const pages = ['chatbot.html', 'fairness.html', 'robustness.html', 'technical-file.html', 'web-security.html', 'home-design.html', 'live-interpreter.html'];
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -19,7 +19,7 @@ for (const file of pages) {
       await page.setViewportSize({ width, height: 800 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
     }
-    await expect(page.getByRole('link', { name: /^(Chatbot|Fairness|Robustness|AI Act file|Web security|Home design)$/ }).and(page.locator('[aria-current="page"]'))).toHaveCount(1);
+    await expect(page.getByRole('link', { name: /^(Chatbot|Fairness|Robustness|AI Act file|Web security|Home design|Interpreter)$/ }).and(page.locator('[aria-current="page"]'))).toHaveCount(1);
     expect(problems).toEqual([]);
   });
 }
@@ -36,6 +36,15 @@ test('a failed robustness test says so', async ({ page }) => {
   await page.getByRole('button', { name: 'Missing job' }).click();
   await expect(page.locator('.outcome')).toContainText('Failed');
   await expect(page.locator('.outcome')).toContainText('4.7 points');
+});
+
+test('each version of the interpreter shows its own wait', async ({ page }) => {
+  await page.goto('live-interpreter.html');
+  for (const [name, wait, heard] of [['Cut at pauses', '11 s', 'nothing until the end'], ['Groups of words', '3.0 s', 'real is a new feature'], ['Groups with context', '2.9 s', 'in real time']] as const) {
+    await page.getByRole('button', { name }).click();
+    await expect(page.locator('.big-number')).toHaveText(wait);
+    await expect(page.locator('.detail')).toContainText(heard);
+  }
 });
 
 test('the declaration cannot be signed', async ({ page }) => {
@@ -56,13 +65,13 @@ test('without JavaScript each project can still be read', async ({ browser, base
   await context.close();
 });
 
-test('"Projects" in the menu lists the five projects', async ({ page }) => {
+test('"Projects" in the menu lists the seven projects', async ({ page }) => {
   await page.goto('/');
   const menu = page.getByRole('navigation');
   const chatbot = menu.getByRole('link', { name: 'Chatbot' });
   await expect(chatbot).toBeHidden();
   await menu.getByRole('link', { name: 'Projects', exact: true }).focus();
-  for (const name of ['Chatbot', 'Fairness', 'Robustness', 'AI Act file', 'Web security', 'Home design']) await expect(menu.getByRole('link', { name })).toBeVisible();
+  for (const name of ['Chatbot', 'Fairness', 'Robustness', 'AI Act file', 'Web security', 'Home design', 'Interpreter']) await expect(menu.getByRole('link', { name })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(chatbot).toBeHidden();
   await menu.getByRole('link', { name: 'Skills' }).focus();
