@@ -1,5 +1,6 @@
 // Italian texts. The key is the English text exactly as it is in the page.
 export const texts = {
+  "461 of 500 answers passed and 39 failed.": "461 risposte su 500 superate e 39 fallite.",
   "The OWASP category on each test is my choice of the closest one. The 20 tests touch 7 of the 10.": "La voce OWASP di ogni test è la più vicina, scelta da me. I 20 test ne toccano 7 su 10.",
   "Each square is one test: red for a known flaw, green for a protection that holds, grey for a control. Tap one to see what it checks and what happens.": "Ogni quadrato è un test: rosso per una falla nota, verde per una protezione che regge, grigio per un controllo. Toccane uno per vedere cosa controlla e cosa succede.",
   "Known flaw": "Falla nota",
@@ -84,7 +85,7 @@ export const texts = {
   "Controls": "Controlli",
   "Web security": "Sicurezza web",
   "Web security tests": "Test di sicurezza web",
-  "Security tests with Playwright on a practice shop with known flaws.": "Test di sicurezza con Playwright su un negozio di prova con falle note.",
+  "Security testing of OWASP Juice Shop with Playwright: access, login, input data and headers.": "Security testing di OWASP Juice Shop con Playwright: accessi, login, dati inseriti e header.",
   "Web security tests – Tommaso Perilli": "Test di sicurezza web – Tommaso Perilli",
   "A practice shop with known flaws, and tests that say what a safe shop would do.": "Un negozio di prova con falle note, e test che dicono cosa farebbe un negozio sicuro.",
   "Anna opens Bruno’s basket": "Anna apre il carrello di Bruno",
@@ -302,7 +303,7 @@ export const texts = {
   "AI helps me draft tests and scripts. I review and check every output.": "L’AI mi aiuta a preparare test e script. Rivedo e controllo ogni risultato.",
   "How I check that a script really works": "Come verifico che uno script funzioni davvero",
   "For this site, six errors were added on purpose to copies of it, such as a wrong link and a fake phone number. The tests found all six. <a href=\"index.html#testing\">See how this site is tested</a>": "Per questo sito sono stati inseriti apposta sei errori in alcune sue copie, come un link sbagliato e un numero di telefono falso. I test li hanno trovati tutti e sei. <a href=\"index.html#testing\">Guarda come è testato il sito</a>",
-  "QA engineer in Bari, Italy. Playwright, TypeScript and AI testing. See my projects, experience and CV.": "QA engineer a Bari. Playwright, TypeScript e testing dell’AI. Guarda i miei progetti, l’esperienza e il CV.",
+  "QA engineer in Bari, Italy. Playwright, TypeScript, AI testing and security testing. See my projects and CV.": "QA engineer a Bari. Playwright, TypeScript, testing dell’AI e security testing. Guarda i miei progetti e il CV.",
   "Skip to content": "Vai al contenuto",
   "Main": "Principale",
   "Projects": "Progetti",
@@ -323,7 +324,7 @@ export const texts = {
   "5 of 5": "5 su 5",
   "Warranty question: 5 of 5 answers failed": "Domanda sulla garanzia: 5 risposte su 5 sbagliate",
   "Testing an AI chatbot": "Test di un chatbot AI",
-  "461 of 500 answers passed and 39 failed.": "461 risposte su 500 superate e 39 fallite.",
+  "Testing an AI chatbot for a fictional shop: the quality of its answers, and attacks that try to trick it.": "Test di un chatbot AI per un negozio inventato: la qualità delle risposte e gli attacchi che provano a ingannarlo.",
   "Open the Chatbot project": "Apri il progetto Chatbot",
   "60.9%": "60,9%",
   "Men": "Uomini",

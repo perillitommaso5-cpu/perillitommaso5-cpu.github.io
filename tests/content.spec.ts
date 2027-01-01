@@ -56,5 +56,5 @@ for (const file of ['tommaso-perilli-cv.pdf', 'tommaso-perilli-cv-it.pdf']) {
 test('the page has a title and a description for search engines', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle('Tommaso Perilli – Senior Software Quality Engineer');
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Playwright, TypeScript and AI testing/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Playwright, TypeScript, AI testing and security testing/);
 });
